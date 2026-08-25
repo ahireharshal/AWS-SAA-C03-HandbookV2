@@ -8,8 +8,9 @@ Table-only, exam-focused revision handbook generated from the Stéphane Maarek *
 |---|---|
 | "Which service fits this scenario?" | **[scenario-index.md](scenario-index.md)** — 269 scenario→service rows with the tempting wrong answers explained |
 | "What's the exact number/limit?" | **[numbers-masterlist.md](numbers-masterlist.md)** — 223 hard numbers, grouped by category, all in one contrastable table |
+| "What does every in-scope AWS service do, by category?" | **[service-quick-reference.md](service-quick-reference.md)** — one table per official exam-guide category (Analytics, Compute, Database, Networking, Security, ...), every in-scope service, with Purpose / When & Why / Key Points / Question Hints in one scannable row |
 | A specific domain's weight/services/comparisons | The four domain files below |
-| A specific service in depth | The service files, linked from every domain file and from every row of the two files above |
+| A specific service in depth | The service files, linked from every domain file and from every row of the files above |
 
 ## The four domains
 
@@ -55,6 +56,10 @@ Each service lives under its **primary** domain folder but may be relevant to mo
 ## How this handbook was built
 
 Generated from `AWS Certified Solutions Architect Slides v48.pdf` (Stéphane Maarek) and `AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf`, following the [SKILL.md](../SKILL.md) template. Facts pulled directly from the slides are untagged; anything added from general AWS knowledge is tagged `*(gk)*`; anything pulled from current AWS documentation to fill a gap the slides didn't cover is tagged `*(web)*` — search a service file for these tags before trusting a number you haven't independently verified, especially ones marked adjustable/quota rather than fixed behavior.
+
+### Architecture diagrams
+
+50 architecture diagrams (VPC layouts, request/data flows, DR patterns, service-interaction diagrams) were extracted from the course slides into [assets/](assets/) (one subfolder per domain) and embedded under an **"Architecture Diagrams"** section at the bottom of the relevant service file(s), and in [domains/domain-2-resilient.md](domains/domain-2-resilient.md) / [domains/domain-3-performing.md](domains/domain-3-performing.md) for patterns spanning multiple services. Each image is captioned with its source slide number. These come from paid course material — kept here only because this repo is private; do not make this repo public without stripping `assets/` first.
 
 ## Coverage Gap Analysis
 

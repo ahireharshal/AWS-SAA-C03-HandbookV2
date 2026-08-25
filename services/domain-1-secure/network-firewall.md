@@ -33,3 +33,14 @@
 |---|---|---|
 | Traffic layers inspected | **L3–L7** (all protocols) | *(gk)* — vs WAF's L7 HTTP-only scope |
 | Deployment unit | Firewall endpoint per **AZ** | *(gk)* |
+
+## Exam key points
+
+- Network Firewall inspects all protocols at L3-L7 across an entire VPC; WAF only inspects HTTP(S) traffic on specific integrated services (ALB, CloudFront, API Gateway, AppSync) — pick based on whether the traffic is HTTP-only or general/non-HTTP
+- Sits above Security Groups (instance-level) and NACLs (subnet-level, stateless-only) in capability — use it when you need stateful, IDS/IPS-style deep packet inspection or domain-name filtering at the VPC boundary
+- Overkill for simple stateless allow/deny by IP+port (NACLs) or simple instance-level allow rules (Security Groups) — those are cheaper and simpler when that's all that's needed
+- Can be centrally deployed org-wide via AWS Firewall Manager, just like WAF and Shield Advanced policies
+
+## Real-world use case
+
+A company running a hybrid on-prem/AWS network needs to block all outbound traffic to known malicious domains and inspect non-HTTP protocol traffic (e.g., FTP, custom TCP) leaving its VPC — something WAF can't do since it's HTTP-only — so it deploys AWS Network Firewall with domain-name filtering rules across every AZ in the VPC.

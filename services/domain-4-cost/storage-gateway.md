@@ -38,3 +38,20 @@
 | File Gateway supported S3 classes | S3 Standard, Standard-IA, One Zone-IA, Intelligent-Tiering | Glacier reached only via Lifecycle Policy, not directly |
 | Tape Gateway archive targets | Amazon S3 (Virtual Tape Library) + Glacier / Glacier Deep Archive (archived tapes) | |
 | Deployment options | VM: VMware, Hyper-V, KVM | |
+
+## Exam key points
+
+- Three gateway types map to three protocols: S3 File Gateway (NFS/SMB), Volume Gateway (iSCSI block), Tape Gateway (iSCSI VTL) — pick by protocol needed on-prem
+- Volume Gateway Cached mode keeps only hot data locally (low latency, most data lives in the cloud); Stored mode keeps the entire dataset on-prem with scheduled S3 backups — ask "where does the primary copy live?"
+- File Gateway can't write directly to Glacier — only via an S3 Lifecycle Policy on the underlying bucket, the same limitation pattern as Snowball
+- Volume Gateway restores rely on standard EBS snapshots — that's how on-prem volumes get restored from the cloud
+- Storage Gateway is for ongoing hybrid access via a persistent VM appliance, not a one-time bulk transfer (Snowball) or a protocol-facing endpoint for external partners (Transfer Family)
+
+## Real-world use case
+
+A company wants to retire its physical backup tape infrastructure without changing its existing backup software or processes. It deploys Tape Gateway, which presents a Virtual Tape Library over iSCSI to the existing backup server — virtual tapes land in S3 and get archived to Glacier, eliminating physical tape handling while keeping the same nightly backup workflow.
+
+## Architecture Diagrams
+
+![The three Storage Gateway types: S3 File Gateway (NFS/SMB), Volume Gateway (iSCSI), and Tape Gateway (iSCSI VTL) - all bridging on-prem storage to S3/EBS/Glacier.](../../assets/domain-4-cost/storage-gateway-deployment-types.png)
+*Source: course slide 368*

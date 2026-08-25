@@ -32,3 +32,14 @@
 |---|---|---|
 | Finding format | **AWS Security Finding Format (ASFF)** | *(gk)* |
 | Common standards checked | **CIS AWS Foundations, PCI DSS** | *(gk)* |
+
+## Exam key points
+
+- Security Hub is the aggregator/dashboard, not a detection engine — it normalizes and consolidates findings from GuardDuty, Inspector, Macie, IAM Access Analyzer, Config, and partner tools into one place using ASFF
+- If a question wants "one pane of glass" for security across multiple services or accounts, Security Hub is the answer; if it wants the actual detection logic (threats, vulnerabilities, PII), pick the specific underlying service instead
+- Runs automated, continuous compliance checks against named standards like CIS AWS Foundations and PCI DSS, distinct from Config's resource-configuration compliance rules
+- Supports multi-account aggregation through a delegated administrator under AWS Organizations, mirroring the pattern used by GuardDuty
+
+## Real-world use case
+
+A company running dozens of AWS accounts under an Organization designates one account as the Security Hub delegated administrator, so its security team can see GuardDuty threat findings, Inspector vulnerabilities, and Macie PII alerts from every account in a single consolidated dashboard instead of logging into each account separately.

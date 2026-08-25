@@ -54,3 +54,24 @@
 | Calculated Health Check max child checks | **256** | Combine via OR/AND/NOT |
 | Multi-Value Answer max healthy records returned | **8** | Per query |
 | Geoproximity bias range | **1 to 99** (expand), **-1 to -99** (shrink) | Requires Route 53 Traffic Flow |
+
+## Exam key points
+
+- Route 53 is DNS only — routing policies decide which IP a query resolves to, they do NOT load-balance live connections the way an ELB does. Multi-Value Answer is explicitly not a substitute for an ELB.
+- Alias records (not CNAME) are required at the zone apex/root domain (e.g. example.com) and are free with native health-tracking of the target AWS resource; CNAME cannot be used at the apex at all.
+- Failover routing policy is the only policy that requires a mandatory Health Check on the primary and gives true active-passive DR failover — Simple routing cannot be tied to a Health Check.
+- Health checks run from outside the VPC and cannot reach private endpoints directly — to monitor a private resource, point a Health Check at a CloudWatch Alarm instead.
+- Route 53 carries the only 100% availability SLA in AWS — a strong signal in "which service guarantees availability" questions.
+- Latency-based routing picks the lowest-latency region for the user; Geoproximity (via Traffic Flow) lets you shift traffic using a bias value; Geolocation routes strictly by the user's geographic location (needs a Default record) — don't mix these three up.
+
+## Real-world use case
+
+A global SaaS company runs its application in multiple AWS regions and uses Route 53 latency-based routing so each user is directed to the region that responds fastest for them, backed by health checks on each regional ALB so that if one region's health check fails, Route 53 stops sending traffic there automatically — all without provisioning a global load balancer.
+
+## Architecture Diagrams
+
+![Public Hosted Zone resolving internet-facing records vs. a Private Hosted Zone resolving internal records only inside a VPC.](../../assets/domain-2-resilient/route53-public-vs-private-hosted-zones.png)
+*Source: course slide 201*
+
+![Inbound/outbound Resolver Endpoints enabling hybrid DNS resolution between a VPC and an on-premises data center.](../../assets/domain-2-resilient/route53-resolver-endpoints-hybrid-dns.png)
+*Source: course slide 225*

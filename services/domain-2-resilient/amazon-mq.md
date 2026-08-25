@@ -33,3 +33,14 @@
 | HA storage backing | Amazon EFS | Shared between ACTIVE/STANDBY brokers |
 | Supported open protocols | MQTT, AMQP, STOMP, Openwire, WSS | |
 | Deployment model | Multi-AZ active/standby | Automatic client failover |
+
+## Exam key points
+
+- Amazon MQ = "lift-and-shift" migration tool for existing brokers speaking open protocols (JMS/AMQP/MQTT/STOMP/Openwire); SQS/SNS are AWS-proprietary APIs for new cloud-native builds — pick MQ only when the question mentions a legacy protocol or existing broker.
+- A single MQ broker gives you both queue semantics (like SQS) and topic semantics (like SNS) — useful when a question needs "pub/sub and point-to-point in one product."
+- HA is active/standby across two AZs backed by shared EFS storage, not the elastic, effectively-infinite scaling of SQS/SNS.
+- Billed for broker instance uptime, not per-request — the opposite cost model from SQS/SNS.
+
+## Real-world use case
+
+A company is migrating an on-premises order-processing system that uses ActiveMQ with JMS clients off of a physical data center and onto AWS without rewriting the messaging code. Amazon MQ lets them point the existing JMS/AMQP clients at a managed, Multi-AZ broker instead of re-engineering the app to call the SQS/SNS APIs.

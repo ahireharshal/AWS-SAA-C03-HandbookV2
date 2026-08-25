@@ -57,3 +57,21 @@
 | CloudFront Functions max execution time | **< 1 ms** | vs Lambda@Edge **5–10 seconds** |
 | CloudFront Functions max memory | **2 MB** | vs Lambda@Edge **128 MB – 10 GB** |
 | CloudFront Functions max package size | **10 KB** | vs Lambda@Edge **1 MB – 50 MB** |
+
+## Exam key points
+
+- 15-minute max execution time is the hard ceiling that rules Lambda out for any "long-running batch job" scenario — the answer becomes ECS/Fargate, EC2, or Step Functions for orchestration.
+- Lambda is not automatically in your VPC — by default it can't reach RDS/ElastiCache/internal ELBs unless you explicitly attach it to your VPC (which then costs an ENI and adds cold-start latency).
+- Lambda@Edge vs CloudFront Functions: CloudFront Functions are for lightweight, sub-ms, millions-of-req/s edge logic (viewer request/response only); Lambda@Edge is for heavier logic needing more memory, runtime, or network access, at higher latency and lower scale.
+- Provisioned Concurrency and SnapStart both target cold starts but differently: Provisioned Concurrency keeps instances warm continuously (costs money even when idle); SnapStart resumes from a pre-initialized snapshot (Java/Python/.NET only, no extra cost).
+- Default concurrency limit is 1,000 per region — a scenario about one function starving others under load points to Reserved Concurrency, not just "add more Lambda."
+- Lambda is single-function execution — a question describing multi-step state with retries/branching/waiting is a Step Functions problem, not "chain more Lambdas together."
+
+## Real-world use case
+
+A photo-sharing app triggers a Lambda function on every S3 upload event to generate a thumbnail and write it back to S3; because traffic is bursty (mostly idle overnight, spiky during the day), Lambda's pay-per-invocation model avoids paying for idle EC2 capacity, and S3 event notifications remove the need for any polling infrastructure.
+
+## Architecture Diagrams
+
+![RDS Proxy pooling and sharing DB connections between VPC-deployed Lambda functions and an RDS instance, avoiding connection exhaustion under high concurrency.](../../assets/domain-3-performing/lambda-with-rds-proxy.png)
+*Source: course slide 463*

@@ -36,3 +36,15 @@
 | Free tier | **None** | |
 | Tenancy | **Single-tenant** | vs KMS multi-tenant |
 | HA | Multi-AZ cluster | |
+
+## Exam key points
+
+- Simplest exam heuristic: KMS = AWS manages the software (multi-tenant), CloudHSM = AWS only provisions the hardware, you manage everything on it (single-tenant)
+- CloudHSM has no IAM-based key access control — IAM only lets you manage the cluster (create/delete), while users/permissions on the keys themselves live inside the CloudHSM client software
+- Default to KMS unless the question explicitly demands dedicated/single-tenant hardware, a compliance mandate KMS can't meet, or the CloudHSM-only FIPS 140-2 Level 3 requirement for the whole appliance (KMS is only Level 3 for its underlying HSMs, not exposed to you directly)
+- Can be plugged into KMS as a Custom Key Store to get KMS's convenience with CloudHSM-backed keys
+- No free tier — always priced per HSM, unlike KMS
+
+## Real-world use case
+
+A financial services firm processing card payments must prove FIPS 140-2 Level 3 compliance for a customer-managed hardware appliance to satisfy PCI DSS auditors, so it runs a Multi-AZ CloudHSM cluster and configures Redshift to use it for database encryption and key management instead of relying on KMS.

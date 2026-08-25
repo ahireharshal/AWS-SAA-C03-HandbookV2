@@ -30,3 +30,16 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Cost to use | **Free** *(gk)* | No additional charge |
+
+## Exam key points
+
+- Findings classify EC2 instances as **Under-provisioned**, **Over-provisioned**, or **Optimized** — not a numeric score *(web)*
+- Vs. Trusted Advisor: Trusted Advisor gives simple point-in-time idle-resource flags; Compute Optimizer uses ML over CloudWatch history for deeper right-sizing with a "performance risk" rating *(web)*
+- It only recommends — it never resizes or changes anything automatically
+- Memory utilization analysis requires the CloudWatch agent installed; without it, only CPU/network/I/O metrics are used
+- Free to use; covers EC2, Auto Scaling Groups, EBS volumes, Lambda functions, and ECS on Fargate
+- Looks backward at actual historical usage — it is not a spend forecasting/budgeting tool (that's Cost Explorer/Budgets)
+
+## Real-world use case
+
+A company runs hundreds of EC2 instances sized "by guess" during a lift-and-shift migration and later notices ballooning compute spend. Enabling Compute Optimizer shows most instances are over-provisioned for their real CPU and network usage, letting the team downsize dozens of instance types and cut EC2 costs without touching any application code.

@@ -70,3 +70,16 @@
 | RI discount (up to) | **~72%** *(gk)* | Vs. On-Demand, varies by term/payment option |
 | Spot discount (up to) | **~90%** *(gk)* | Vs. On-Demand |
 | Spot interruption notice | **2 minutes** *(gk)* | Time given before reclaim |
+
+## Exam key points
+
+- Spot vs. RI/Savings Plans is the #1 exam confusion: Spot gives the deepest discount but is interruptible with 2-minute notice; RI/Savings Plans discount a commitment while keeping capacity guaranteed
+- Standard RI locks instance attributes; Convertible RI can change family/OS/tenancy mid-term (lower discount); Scheduled RI reserves recurring time windows only
+- Compute Savings Plans = most flexible (any instance family/region/OS/tenancy, plus Fargate/Lambda); EC2 Instance Savings Plans = higher discount but locked to one instance family/region
+- Savings Plans commit to a $/hour spend, not to a specific instance — that's the key difference from RIs, which reserve specific capacity/attributes
+- EC2 Hibernation needs an encrypted EBS root volume large enough to hold RAM — it preserves in-memory state, it isn't just "stop and resume"
+- On-Demand wins for short, unpredictable, non-interruptible workloads — no commitment beats a locked-in discount you can't actually use
+
+## Real-world use case
+
+A media company runs a steady fleet of streaming transcoding servers 24/7 and buys a 3-year Compute Savings Plan for a guaranteed discount while retaining flexibility to shift instance families as newer GPU types are released; meanwhile its nightly video-rendering batch jobs run on Spot Instances, since an occasional interruption just delays the job rather than breaking anything.

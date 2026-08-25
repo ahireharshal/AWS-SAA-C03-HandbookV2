@@ -39,3 +39,19 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Slides don't give hard numeric limits for Lake Formation |
+
+## Exam key points
+
+- Lake Formation is a governance layer *on top of* Glue — it uses Glue Crawlers, Data Catalog, and ETL jobs underneath, so if a question only needs plain ETL/cataloging with no cross-service permission story, Glue alone is the simpler correct answer
+- Its headline feature is centralized, fine-grained (row- and column-level) access control defined once and enforced consistently across Athena, Redshift, EMR, and QuickSight
+- Reduces data lake setup that would traditionally take months down to days via automated ingestion, cataloging, cleansing, and ML-based de-duplication
+- Not a substitute for S3 bucket policies/IAM when the requirement is simple object-level access — it's built for broader, cross-service data lake permissions
+
+## Real-world use case
+
+A retail analytics team builds a central data lake in S3 combining sales data from RDS and clickstream data, and uses Lake Formation to grant the marketing team read access only to non-PII columns while the finance team gets full row-level access, with the same permission model automatically enforced whether they query via Athena or Redshift Spectrum.
+
+## Architecture Diagrams
+
+![Lake Formation ingesting from S3/RDS/Aurora/on-prem sources, cataloging and securing them, into a governed S3 data lake queried by Athena/Redshift/EMR.](../../assets/domain-1-secure/lake-formation-data-lake-flow.png)
+*Source: course slide 550*

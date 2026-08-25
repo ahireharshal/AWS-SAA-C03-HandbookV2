@@ -52,3 +52,21 @@
 | Automated backup / PITR retention | Up to **35 days** | Restores to a new table |
 | Aurora Global (comparison) read instances per region | N/A | See Aurora file |
 | DAX read latency | **Microsecond** | vs single-digit millisecond for DynamoDB direct reads |
+
+## Exam key points
+
+- DynamoDB vs RDS/Aurora: pick DynamoDB for massive horizontal scale, simple key-based access, serverless ops; pick RDS/Aurora when the scenario needs joins, complex transactions, or an existing relational schema.
+- DAX caches DynamoDB only — for caching a different database (e.g. RDS), the answer is ElastiCache, not DAX.
+- Max item size is a hard 400 KB — large objects/media belong in S3, not DynamoDB.
+- GSI: different partition/sort key, own throughput, can be added anytime; LSI: same partition key, different sort key, must be created at table-creation time — a classic exam trap.
+- TTL lets DynamoDB replace ElastiCache as a lightweight session store without standing up a separate cache cluster.
+- PITR always restores into a brand-new table, never in place over the original.
+
+## Real-world use case
+
+A mobile gaming company stores player profiles and game state in DynamoDB for single-digit-millisecond latency at massive scale, adding a DAX cluster in front to serve the most frequently read leaderboard data at microsecond latency.
+
+## Architecture Diagrams
+
+![A serverless REST API (CloudFront -> API Gateway -> Lambda) reading and writing a DynamoDB Global Table for multi-region, active-active access.](../../assets/domain-3-performing/dynamodb-global-tables-serverless-flow.png)
+*Source: course slide 502*

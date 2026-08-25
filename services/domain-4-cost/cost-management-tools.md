@@ -72,3 +72,15 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Cost Explorer forecast horizon | **18 months** | Based on historical usage |
+
+## Exam key points
+
+- Cost Anomaly Detection uses ML with no manual thresholds; Budgets requires you to define the threshold yourself — this is the key distinguishing exam angle
+- Cost Explorer forecasts up to 18 months and recommends Savings Plans, but doesn't proactively alert you — pair it with Budgets or Anomaly Detection for notifications
+- Cost and Usage Report (CUR) is the most granular, resource-level billing export, landing in your own S3 bucket for Athena/Redshift/QuickSight querying
+- Cost allocation tags must be activated in the Billing console before they show up as a cost breakdown dimension in Cost Explorer/CUR — tagging resources alone isn't enough
+- Budgets can alert on cost, usage, or RI/Savings Plan coverage/utilization thresholds, not just raw spend
+
+## Real-world use case
+
+A FinOps team wants a monthly alert if spend tagged "prod" exceeds $50k, and also an early warning if any team's spend suddenly spikes overnight with no pre-set threshold. They configure AWS Budgets for the fixed threshold and AWS Cost Anomaly Detection for the unexpected spike, since Budgets can't catch an anomaly it was never told to look for.

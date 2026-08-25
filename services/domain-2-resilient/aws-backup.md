@@ -36,3 +36,14 @@
 |---|---|---|
 | Backup Vault Lock mode | WORM (compliance mode blocks deletion even by root once locked) | *(gk)* |
 | Supported resource types | EC2/EBS, RDS/Aurora, DynamoDB, EFS, FSx, Storage Gateway volumes, S3 | *(gk)* — verify current full list against AWS docs |
+
+## Exam key points
+
+- AWS Backup is a policy/orchestration layer on top of native per-service snapshot mechanisms (EBS snapshots, RDS snapshots, etc.) — it centralizes scheduling, retention, and cross-account/region copy rather than replacing those mechanisms *(gk)*.
+- It produces point-in-time recovery points on a schedule, not continuous/real-time replication — don't confuse it with Aurora Global Database, S3 CRR, or DynamoDB Global Tables when a question needs near-zero RPO replication *(gk)*.
+- Backup Vault Lock = WORM compliance mode; once locked, even the root user cannot delete recovery points before they expire — this is the go-to answer for "backups must be tamper-proof/immutable for compliance" *(gk)*.
+- Resource assignment by tags lets a single backup plan automatically cover newly created resources without manual re-configuration *(gk)*.
+
+## Real-world use case
+
+A healthcare company must retain immutable, auditable backups of its RDS databases and EFS file shares for 7 years to satisfy compliance requirements. It creates a single AWS Backup plan tagged to cover all production resources, copies recovery points to a separate account/region for isolation, and locks the vault so even a compromised admin account cannot delete the backups before their retention period expires. *(gk)*

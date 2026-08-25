@@ -30,3 +30,14 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Cost to use | **Free** *(gk)* | No additional charge for the service itself |
+
+## Exam key points
+
+- Tracks license usage against rules you define (by vCPU, core, socket, or per-instance) and can enforce hard limits, blocking new launches that would break compliance *(gk, confirmed web)*
+- Purpose-built to pair with EC2 Dedicated Hosts/Dedicated Instances for BYOL licenses tied to sockets/cores (e.g., Windows Server, SQL Server, SUSE, RHEL); license affinity to a host can be configured to persist for a set number of days after instance termination *(web)*
+- Works across both AWS and on-premises servers via Systems Manager integration — not AWS-only
+- Not a cost/budgeting tool and not a patch-compliance tool — those are Budgets/Cost Explorer and Systems Manager Patch Manager respectively
+
+## Real-world use case
+
+An enterprise migrating its on-prem SQL Server fleet to EC2 wants to avoid violating its per-core licensing agreement as teams self-service new instances. It configures a License Manager license configuration with a hard core-count limit, so launches that would exceed the licensed core count are automatically blocked instead of discovered later during a costly audit.

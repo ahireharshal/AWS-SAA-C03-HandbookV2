@@ -33,3 +33,15 @@
 |---|---|---|
 | Works with | ECS and EKS | Same serverless launch type for both orchestrators |
 | Scaling unit | Number of tasks | No EC2 instance-level scaling required |
+
+## Exam key points
+
+- Fargate is a launch type, not a separate orchestrator — it runs under either ECS or EKS to eliminate EC2 instance management.
+- Fargate scaling happens purely at the task-count level; there's no instance-level Auto Scaling Group to configure, which is why it's simpler than the EC2 launch type.
+- At large, steady-state, high-density workloads, well-utilized EC2 (Reserved/Spot) can be cheaper than Fargate's per-task pricing — don't default to Fargate purely for "lowest cost at scale."
+- Fargate tasks can mount EFS for shared persistent storage while remaining fully serverless ("Fargate + EFS = Serverless").
+- Fargate removes access to the underlying instance — a scenario needing custom AMIs, GPUs, or placement groups needs ECS/EKS with EC2 nodes instead.
+
+## Real-world use case
+
+A startup runs a batch of short-lived image-processing containers triggered by EventBridge whenever a file lands in S3, using Fargate so there is no EC2 fleet to size or keep running between jobs.

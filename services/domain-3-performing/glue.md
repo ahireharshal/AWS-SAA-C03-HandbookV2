@@ -43,3 +43,20 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Slides don't give hard numeric limits for Glue |
+
+## Exam key points
+
+- Glue is the ETL + metadata layer; it is not the fine-grained permissions layer — questions asking for row/column-level data lake governance point to Lake Formation, which sits on top of Glue's catalog.
+- Glue Crawlers populate the Data Catalog automatically by scanning S3/RDS/DynamoDB/JDBC sources — this catalog is what Athena, Redshift Spectrum, and EMR all query against, so it's the "shared metadata" answer whenever multiple analytics services need to see the same schema.
+- Glue Job Bookmarks prevent reprocessing data already handled by a previous job run — the answer whenever a scenario complains about duplicate/reprocessed ETL output.
+- Glue DataBrew is the no-code cleaning/normalization tool; Glue Studio is the GUI for building/monitoring code-based ETL jobs — don't confuse the two if a question specifies "no code."
+- Glue is serverless ETL, not a general-purpose cluster — if the scenario wants full control over a custom Hadoop/Spark cluster, that's EMR, not Glue.
+
+## Real-world use case
+
+A retailer drops daily raw sales CSVs into S3; a Glue Crawler catalogs the schema, a Glue ETL job converts the CSVs to partitioned Parquet and loads a cleaned copy into Redshift, and Athena is used ad hoc against the same catalog for one-off analyst questions — all without provisioning a single server.
+
+## Architecture Diagrams
+
+![Glue Crawlers cataloging S3/RDS/DynamoDB metadata into the Glue Data Catalog, queried by Athena, Redshift Spectrum, and EMR.](../../assets/domain-3-performing/glue-data-catalog-flow.png)
+*Source: course slide 547*

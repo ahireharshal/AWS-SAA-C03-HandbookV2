@@ -33,3 +33,15 @@
 |---|---|---|
 | Trace components | **Segments** (per service) and **subsegments** (per sub-call) | *(gk)* |
 | Default sampling | **1 request/sec + 5%** of additional requests *(gk)* | verify against current AWS docs *(gk)* |
+
+## Exam key points
+
+- X-Ray traces individual requests end-to-end across services (segments per service, subsegments per downstream call) — it is request-tracing, not general resource metrics; CloudWatch is the answer for CPU/memory/network metrics *(gk)*.
+- Use X-Ray specifically when a question asks to find which microservice/hop in a distributed call chain is causing latency or errors — its Service Map visualizes latency/error/fault rates per node and edge *(gk)*.
+- X-Ray is not an API-call audit tool — "who called which API" is CloudTrail's job, not X-Ray's *(gk)*.
+- For Lambda-specific cold-start/memory diagnostics only (not cross-service tracing), CloudWatch Lambda Insights is the more targeted tool *(gk)*.
+- Sampling exists so tracing overhead doesn't become a bottleneck at high request volume — expect a "reduce X-Ray cost/overhead" question to point at adjusting sampling rules *(gk)*.
+
+## Real-world use case
+
+A team running a serverless order API (API Gateway → Lambda → DynamoDB, with a downstream call to a third-party payment API) sees intermittent slow responses and can't tell which hop is responsible. Instrumenting the stack with X-Ray produces a Service Map showing that the third-party payment API call is the latency bottleneck, letting the team add a timeout and retry there instead of over-provisioning Lambda. *(gk)*

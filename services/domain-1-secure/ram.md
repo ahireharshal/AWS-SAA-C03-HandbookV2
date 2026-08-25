@@ -32,3 +32,14 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Cost | **Free** | pay only for underlying resource |
+
+## Exam key points
+
+- RAM shares a resource you own so other accounts can *use* it directly, without duplicating it — the recipient gets usage rights, not ownership
+- When integrated with AWS Organizations, sharing across all member accounts skips the manual per-account invite/accept step
+- Only use RAM for resource types it natively supports (subnets, Transit Gateway attachments, Route 53 Resolver rules, License Manager configs, etc.) — S3 buckets and SQS queues use their own resource-based policies instead
+- Not a substitute for STS/IAM Roles when the actual need is temporary cross-account credentials rather than shared infrastructure
+
+## Real-world use case
+
+A company with a hub-and-spoke network design creates one central VPC with subnets, then uses RAM to share those subnets with 20 other accounts in its Organization, letting each application team deploy EC2 instances directly into the shared subnets instead of every team building and peering its own separate VPC.

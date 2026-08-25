@@ -45,3 +45,15 @@
 | Snowball Edge Storage Optimized capacity | up to **210 TB** (latest generation) *(web)* | Larger prior generations existed at ~80 TB |
 | Snowmobile capacity | up to **100 PB** per vehicle *(web)* | Exabyte-scale migrations |
 | Break-even example (200 TB) | **~185 days** over 100 Mbps internet vs. **~1 week** via Snowball | From slide worked example, illustrates when to choose physical transfer |
+
+## Exam key points
+
+- Snowcone (edge/portable, 8TB HDD/14TB SSD) vs. Snowball Edge (data-center-scale migration, up to ~210TB, can run EC2/Lambda at the edge) vs. Snowmobile (exabyte-scale, whole-datacenter, up to 100PB in a shipping container) — pick by scale
+- Snowball Edge Compute Optimized adds significant vCPU/GPU for edge compute (ML inference, preprocessing); Storage Optimized maximizes capacity instead
+- Snowball cannot import directly into Glacier — data must land in S3 first, then transition via an S3 Lifecycle Policy
+- Rule of thumb from the slides: if transferring your data over the network would take longer than about a week, physical transfer via Snowball wins
+- Not for recurring/small transfers (shipping overhead isn't worth it) and not for continuous replication — those go to DataSync or DMS instead
+
+## Real-world use case
+
+A hospital needs to migrate 500 TB of medical imaging archives to S3, but its uplink would take many months to transfer that volume online. It orders several Snowball Edge Storage Optimized devices, copies the data locally, and ships them back to AWS — completing in about a week what would have taken the better part of a year over its available bandwidth.

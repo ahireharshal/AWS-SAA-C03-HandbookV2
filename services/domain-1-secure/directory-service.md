@@ -33,3 +33,14 @@
 |---|---|---|
 | AD Connector / Simple AD | proxy vs standalone | Simple AD cannot join on-prem AD |
 | AWS Managed Microsoft AD | supports two-way **trust** with on-prem AD | |
+
+## Exam key points
+
+- Three flavors, one axis of "how much real AD do you need": Simple AD (cheap, AD-compatible, standalone, cannot trust on-prem) → AD Connector (pure proxy, zero local users, needs on-prem connectivity) → AWS Managed Microsoft AD (real AD in AWS, can two-way trust on-prem)
+- AD Connector has no local footprint but also doesn't support the full native AD feature set — it just forwards authentication requests
+- Simple AD explicitly cannot establish a trust relationship with an on-premises Active Directory — pick AWS Managed Microsoft AD if a trust is required
+- Directory Service manages the directory itself; IAM Identity Center is the SSO/login layer on top, and can use a Directory Service directory as its identity source
+
+## Real-world use case
+
+A company migrating from an on-prem Windows Server environment sets up AWS Managed Microsoft AD and establishes a two-way trust with its existing on-prem AD, letting existing corporate credentials log into newly launched EC2 Windows instances without duplicating user accounts.

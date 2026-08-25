@@ -30,3 +30,14 @@
 |---|---|---|
 | Storage backend | Amazon S3 | ECR is backed by S3 |
 | Access control | IAM policies | Permission errors point to a policy issue |
+
+## Exam key points
+
+- ECR is backed by Amazon S3 under the hood and integrates directly with ECS/EKS for image pulls at task launch.
+- A push/pull permission error always points to an IAM policy problem — ECR has no separate registry-level authentication system.
+- Use the public ECR Gallery to publish images for anyone to pull; use private ECR repositories for your own application images.
+- Don't confuse ECR with Docker Hub — Docker Hub is the standard source for public base OS/technology images, not for storing your own private images on AWS.
+
+## Real-world use case
+
+A CI/CD pipeline builds a Docker image, pushes it to a private ECR repository with vulnerability scanning enabled, and an ECS Fargate service then pulls that image at task launch using its task execution role.

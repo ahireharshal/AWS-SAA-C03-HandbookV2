@@ -47,3 +47,14 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Slides don't give hard numeric limits for OpenSearch |
+
+## Exam key points
+
+- OpenSearch is almost always described as a companion to a primary database, not a replacement — it fills the "search any field, including partial matches" gap that DynamoDB's key/index-only query model can't cover.
+- It is not a SQL data warehouse — PB-scale structured BI/SQL analytics questions point to Redshift or Athena, not OpenSearch (SQL support here is plugin-based, not native).
+- Two distinct real-time ingestion paths to memorize: DynamoDB Streams → Lambda → OpenSearch for CRUD-triggered indexing, and CloudWatch Logs Subscription Filter → Lambda (real-time) or Kinesis Data Firehose (near-real-time) → OpenSearch for log analytics.
+- OpenSearch Dashboards is the built-in visualization layer, distinct from QuickSight (which is the general-purpose BI tool for other data sources).
+
+## Real-world use case
+
+An e-commerce site stores its product catalog in DynamoDB but needs customers to search by partial product name or misspelled keywords; a DynamoDB Stream feeds a Lambda function that indexes every catalog change into OpenSearch, giving the site full-text search capability that DynamoDB alone cannot provide.

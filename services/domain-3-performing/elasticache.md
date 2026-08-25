@@ -39,3 +39,15 @@
 | Memcached architecture | Multi-threaded, multi-node sharding | No replication |
 | Redis HA mechanism | Multi-AZ + Auto-Failover + Read Replicas | — |
 | Cache patterns | Lazy Loading, Write-Through, Session Store | See "When to use" |
+
+## Exam key points
+
+- ElastiCache vs DAX: ElastiCache is a general-purpose cache in front of any database (commonly RDS/Aurora); DAX caches DynamoDB reads specifically, at microsecond latency.
+- Redis vs Memcached: Redis supports Multi-AZ auto-failover, read replicas, AOF persistence, and rich data structures (Sorted Sets); Memcached only shards across nodes with no replication/HA and no persistence — pick Redis whenever HA or durability matters.
+- Adopting ElastiCache is not a transparent drop-in — it requires application code changes to become cache-aware; a scenario expecting zero code changes is a red flag.
+- Redis Sorted Sets are the standard answer for real-time leaderboard/ranking requirements.
+- IAM on ElastiCache secures only the AWS API layer, not data-plane access — that's Redis AUTH/IAM Auth or Memcached SASL.
+
+## Real-world use case
+
+A mobile game uses ElastiCache for Redis Sorted Sets to maintain a real-time global leaderboard, guaranteeing both uniqueness of entries and correct real-time ranking as scores are updated.

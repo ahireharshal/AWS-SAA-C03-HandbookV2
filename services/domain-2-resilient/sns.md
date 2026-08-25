@@ -38,3 +38,20 @@
 | Max topics per account | **100,000** | |
 | FIFO topic throughput | Same as SQS FIFO: **300 msg/s** (no batching) / **3,000 msg/s** (with batching) | |
 | Cross-region delivery | Supported | SNS→SQS fan-out works with SQS queues in other regions |
+
+## Exam key points
+
+- SNS pushes to subscribers and does NOT persist undelivered messages — if a subscriber is down when a message is published, that message is lost. Front subscribers with SQS (fan-out) whenever durability/retry is required.
+- SNS is one-to-many push (pub/sub); SQS is one-to-one pull (queue); EventBridge is a full event bus with schema registry and richer content-based routing across many sources — pick based on "many receivers of the same message" (SNS), "single consumer decoupling" (SQS), or "route by event content/schema from many sources" (EventBridge).
+- The SNS+SQS fan-out pattern is the standard fix when S3 needs to notify multiple consumers, since an S3 bucket only allows one event notification rule per prefix/event type.
+- SNS FIFO topics inherit SQS FIFO's throughput ceiling (300 msg/s without batching, 3,000 msg/s with batching) and require FIFO SQS subscribers for ordering/dedup guarantees.
+- Message filtering (JSON filter policies) lets each subscription receive only relevant messages, cutting downstream processing cost — a subscription with no filter policy gets everything.
+
+## Real-world use case
+
+An e-commerce order system publishes a single "OrderPlaced" event to an SNS topic, which fans out to three independent SQS queues — one for inventory decrement, one for the shipping service, and one for the customer notification service — so each downstream system processes the same event at its own pace, and if one consumer's queue backs up or fails, the others are unaffected.
+
+## Architecture Diagrams
+
+![SNS fan-out: one publish to an SNS topic delivered to multiple independent SQS queues for parallel processing.](../../assets/domain-2-resilient/sns-sqs-fan-out.png)
+*Source: course slide 399*

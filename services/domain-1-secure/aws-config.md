@@ -39,3 +39,15 @@
 | Pricing — rule evaluation | **$0.001** per evaluation per region | |
 | Free tier | **None** | |
 | Remediation retries (example) | **5** | configurable |
+
+## Exam key points
+
+- Config is detective only — it can flag or auto-remediate non-compliance after the fact, but it cannot block an action before it happens (that's IAM/SCPs)
+- Config tracks the *configuration state and history of a resource*; CloudTrail tracks *who called which API* — pick Config for "what changed on this resource over time," CloudTrail for "who did this"
+- Custom rules must be backed by a Lambda function; there are 75+ AWS managed rules to reach for first
+- Remediation is wired through SSM Automation Documents, not through Config itself directly
+- Can aggregate compliance data across multiple accounts/regions via an aggregator, useful for org-wide compliance dashboards *(gk)*
+
+## Real-world use case
+
+A bank enables the AWS managed rule `s3-bucket-public-read-prohibited` account-wide; when Config detects a bucket accidentally made public, it triggers an SSM Automation Document that immediately re-applies the private ACL and notifies the security team via SNS.

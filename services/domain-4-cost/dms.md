@@ -62,3 +62,21 @@
 |---|---|---|
 | Replication instance requirement | **1** EC2 instance | Must be created to run DMS replication tasks |
 | Multi-AZ standby | **1** synchronous replica in a different AZ | For data redundancy |
+
+## Exam key points
+
+- Key distinguishing trio: SCT converts schema only; DMS moves/replicates the actual data (with CDC); MGN is for whole-server lift-and-shift, not database-specific
+- Homogeneous migration (same engine, e.g., Oracle→Oracle or on-prem PostgreSQL→RDS PostgreSQL) never needs SCT; heterogeneous (different engine) always does
+- DMS requires you to stand up an EC2-based replication instance yourself — "managed" but not serverless
+- Multi-AZ DMS provisions a synchronous standby in another AZ to eliminate I/O freezes/latency spikes — this is about the replication instance's resiliency, not the source/target DB's own HA
+- Source database stays online and available throughout the migration — this is DMS's headline selling point
+- DMS also supports AWS→AWS and AWS→on-premises replication, not just on-prem→AWS
+
+## Real-world use case
+
+A bank needs to move its on-premises Microsoft SQL Server database to Amazon Aurora MySQL with near-zero downtime. It first runs AWS SCT to convert the SQL Server schema into an Aurora-compatible schema, then uses DMS to perform the initial full load plus continuous CDC replication so the production database keeps serving live traffic until the final cutover.
+
+## Architecture Diagrams
+
+![A DMS replication instance performing schema conversion (via AWS SCT) and continuous CDC replication from an on-prem Oracle DB to RDS for MySQL.](../../assets/domain-4-cost/dms-continuous-replication.png)
+*Source: course slide 789*

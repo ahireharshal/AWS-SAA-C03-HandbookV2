@@ -30,3 +30,14 @@
 |---|---|---|
 | Replication AZs | **3 AZ** | Fully managed HA |
 | Storage auto-growth increment | **10 GB** | Automatic |
+
+## Exam key points
+
+- DocumentDB vs DynamoDB: DocumentDB is for migrating/running existing MongoDB-API workloads; DynamoDB is the AWS-native serverless NoSQL choice and is not MongoDB-compatible.
+- Think of DocumentDB as "the Aurora of MongoDB" — same storage/compute separation philosophy as Aurora, applied to a MongoDB-compatible engine *(gk)*.
+- It's still NoSQL — no relational joins, so it's not a substitute when a scenario needs SQL joins/transactions (that's Aurora/RDS).
+- Storage auto-scales in 10 GB increments across 3 AZs, mirroring Aurora's managed storage model.
+
+## Real-world use case
+
+A team running a MongoDB-based product catalog on-premises migrates it to Amazon DocumentDB to keep the same MongoDB drivers and queries while offloading patching, backups, and Multi-AZ failover to AWS.

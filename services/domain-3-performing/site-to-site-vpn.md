@@ -65,3 +65,23 @@
 | Tunnels per Site-to-Site VPN connection | **2** | For redundancy |
 | ECMP VPN-to-VGW throughput | **1.25 Gbps** per tunnel | No ECMP without Transit Gateway |
 | ECMP VPN-to-Transit-Gateway throughput | **2.5 Gbps** (2 tunnels) scaling up | Enabled by ECMP |
+
+## Exam key points
+
+- Site-to-Site VPN vs Direct Connect: VPN sets up in minutes/hours over the encrypted public internet with variable bandwidth; Direct Connect takes often over a month to provision a dedicated private line with consistent bandwidth but no encryption by default — pick VPN for fast setup or as a DX backup, DX for large steady low-latency transfer.
+- Site-to-Site VPN is gateway-to-gateway (network-to-network); Client VPN is per-user/device — don't use Site-to-Site VPN for individual remote employees, and don't use Client VPN to connect an entire on-prem data center.
+- A single VPN tunnel to a Virtual Private Gateway caps at 1.25 Gbps; only routing the VPN through a Transit Gateway with ECMP across multiple tunnels lets you combine bandwidth beyond that cap.
+- Each Site-to-Site VPN connection always provisions 2 tunnels for redundancy — a fact worth knowing cold for numeric questions.
+- AWS VPN CloudHub gives cheap hub-and-spoke connectivity for multiple on-prem sites through a single VGW, still over the public internet — different from Transit Gateway, which is the AWS-side hub for many VPCs/VPNs/DX.
+
+## Real-world use case
+
+A retail chain needs to quickly connect a newly acquired subsidiary's on-premises data center to its AWS VPC while a Direct Connect circuit is being provisioned (which can take over a month); it stands up a Site-to-Site VPN connection in a single afternoon as an interim link, then keeps it as an automatic failover once Direct Connect goes live.
+
+## Architecture Diagrams
+
+![Site-to-Site VPN: a VPC's Virtual Private Gateway connected to an on-premises Customer Gateway over the public internet.](../../assets/domain-3-performing/site-to-site-vpn-layout.png)
+*Source: course slide 743*
+
+![AWS VPN CloudHub: low-cost hub-and-spoke connectivity between multiple on-premises sites through a single Virtual Private Gateway.](../../assets/domain-3-performing/site-to-site-vpn-cloudhub.png)
+*Source: course slide 746*

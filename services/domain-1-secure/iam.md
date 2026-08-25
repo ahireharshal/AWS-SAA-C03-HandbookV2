@@ -54,3 +54,16 @@
 | Password length range | **1–128** characters | For a login profile password *(web)* |
 | Role session duration (default / max) | **1 hour** default, up to **12 hours** max | `DurationSeconds` parameter, 15 min min *(web)* |
 | Number of AZs per Region referenced alongside global IAM | **3** min, **6** max (usually **3**) | From "Getting Started" slides, not IAM-specific but same source range |
+
+## Exam key points
+
+- IAM Users/Groups/Roles/Policies are all free and global — no per-region config needed
+- Roles, not long-term access keys, are the correct answer whenever an AWS service (EC2, Lambda, CloudFormation) needs to call other AWS APIs
+- Groups can only contain users — never nest a group inside another group
+- IAM itself has no SSO/federation UI for a workforce at scale — that's IAM Identity Center; and it's not for your app's external customers — that's Cognito
+- Access Advisor answers "what has this user/role actually used" (per-user, last-accessed); Credentials Report answers "what's the credential hygiene of everyone in the account" (account-wide snapshot) — know which table the question wants
+- Policy documents always specify `"Version": "2012-10-17"` — a distractor-spotting detail if a fake version appears in an answer
+
+## Real-world use case
+
+A company launches an EC2 fleet that needs to read from an S3 bucket and write to DynamoDB; instead of embedding access keys in the application code (a rotation and leak risk), it attaches an IAM Role to the EC2 instance profile so the SDK automatically retrieves short-lived, auto-rotated credentials via the instance metadata service.

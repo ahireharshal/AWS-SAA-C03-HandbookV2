@@ -58,3 +58,15 @@
 | Standard tier max value size | **4 KB** | |
 | Advanced tier max value size | **8 KB** | |
 | Advanced tier cost | **$0.05** per parameter per month | |
+
+## Exam key points
+
+- Parameter Store has no built-in rotation — if the question needs automatic rotation (especially DB credentials), that's Secrets Manager, not Parameter Store
+- Session Manager replaces the bastion-host pattern entirely: no open inbound SSH/RDP ports, no bastion to patch, access controlled purely via IAM
+- Advanced tier is what unlocks parameter policies (TTL/expiration/notifications) and larger capacity (100,000 parameters, 8 KB values) — Standard tier is free but capped at 10,000 parameters / 4 KB
+- Config Rules trigger auto-remediation through SSM Automation Documents, not through Config itself — remember this hand-off when a question chains Config + remediation
+- Parameter Store SecureString encryption via KMS is optional, unlike Secrets Manager where encryption is always on
+
+## Real-world use case
+
+An operations team eliminates their EC2 bastion host fleet entirely by switching to Systems Manager Session Manager, giving engineers shell access to instances in private subnets through IAM permissions alone — no open port 22, no SSH key management, and every session automatically logged for audit.

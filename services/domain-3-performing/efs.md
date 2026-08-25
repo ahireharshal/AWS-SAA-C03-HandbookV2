@@ -38,3 +38,15 @@
 | Storage classes | Standard, Standard-IA, One Zone, One Zone-IA *(gk)* | Lifecycle Management moves files automatically |
 | Throughput modes | Bursting, Provisioned, Elastic *(gk)* | Elastic auto-scales throughput with workload |
 | Performance modes | General Purpose, Max I/O *(gk)* | Max I/O trades latency for higher aggregate throughput/parallelism |
+
+## Exam key points
+
+- EFS is the answer whenever many Linux EC2 instances across multiple AZs need to read/write the same files concurrently — EBS is single-instance/AZ-locked, and S3 is object storage (not a mountable POSIX filesystem).
+- EFS vs FSx: EFS is Linux/NFS/POSIX only — Windows SMB shares go to FSx for Windows, and HPC/ML-scale parallel throughput goes to FSx for Lustre.
+- EFS scales storage capacity elastically with no pre-provisioning, unlike EBS which requires sizing upfront.
+- Lifecycle Management automatically moves infrequently accessed files to EFS-IA/Archive tiers, cutting cost without any application changes.
+- EFS costs roughly 3x gp2 EBS per GB — it's a "pay for shared access" tradeoff, not the cheapest storage option available.
+
+## Real-world use case
+
+A WordPress site running on an Auto Scaling group of EC2 instances behind a load balancer mounts an EFS file system so every instance can read and write the same uploaded media files, regardless of which instance serves a given request.

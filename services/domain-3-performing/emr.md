@@ -39,3 +39,14 @@
 |---|---|---|
 | Reserved Instance minimum term | **1 year** | For cost savings, EMR auto-uses if available |
 | Cluster scale | "Hundreds" of EC2 instances | Per slides, no hard cap given |
+
+## Exam key points
+
+- EMR vs Athena vs Redshift: EMR is for custom Hadoop/Spark/HBase/Presto/Flink processing logic on managed clusters; Athena is ad-hoc serverless SQL directly on S3; Redshift is a persistent SQL data warehouse.
+- Master and Core nodes are long-running (cluster management and data storage); Task nodes are optional, store no data, and are the natural fit for Spot Instances.
+- EMR automatically prefers Reserved Instances (1-year minimum) when available for cost savings, alongside On-Demand and Spot.
+- Clusters can be long-running or transient (spun up for one batch job, then torn down) — a "periodic batch job" scenario points to transient clusters with Spot task nodes.
+
+## Real-world use case
+
+An ad-tech company runs a nightly Spark job on a transient EMR cluster with Spot task nodes to process terabytes of clickstream logs stored in S3, tearing the cluster down once the job completes to avoid paying for idle capacity.

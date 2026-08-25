@@ -31,3 +31,15 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Billing unit | Per state transition | *(gk)* — verify current pricing model at execution time |
+
+## Exam key points
+
+- Step Functions is for orchestrating a defined multi-step workflow (sequence, parallel branches, choice/conditions, retries, timeouts) — if a question only needs "trigger one function on an event" with no multi-step logic, that's just an EventBridge rule or direct event source mapping, not Step Functions.
+- It is a workflow orchestrator, not a queue (SQS) and not a pub/sub fan-out mechanism (SNS) — don't reach for it when the need is simple decoupling or broadcast.
+- Built-in retry/error-handling/timeout logic removes the need to hand-write that glue code inside Lambda itself — a strong signal phrase is "coordinate multiple Lambda functions with error handling."
+- Supports a human-approval wait pattern natively, useful for workflows that pause for manual sign-off (e.g. an approval step in order fulfillment).
+- Can orchestrate non-Lambda targets too: EC2, ECS, on-premises servers (via Activities), API Gateway, SQS — not limited to Lambda-only workflows.
+
+## Real-world use case
+
+An online retailer builds an order-fulfillment workflow in Step Functions that validates payment, checks inventory, and — only if a high-value order is flagged for manual review — pauses on a human-approval step before triggering the shipping Lambda function, with built-in retries if the payment service is temporarily unavailable.

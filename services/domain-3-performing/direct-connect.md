@@ -64,3 +64,23 @@
 | Typical new-connection lead time | **> 1 month** | Physical provisioning |
 | Example: 200 TB over 1 Gbps DX | **~18.5 days** | From slide worked example |
 | Example: 200 TB over 100 Mbps internet/VPN | **~185 days** | From slide worked example — illustrates why DX/Snowball beat internet for bulk transfer |
+
+## Exam key points
+
+- DX is private but NOT encrypted by default — layer a Site-to-Site VPN over DX if the scenario needs both privacy and encryption.
+- DX has a long lead time (often > 1 month); if a scenario needs connectivity fast, the answer is VPN, not DX.
+- Direct Connect Gateway is required to reach VPCs in multiple regions from a single DX connection — a bare DX connection alone is regionally scoped.
+- Use Site-to-Site VPN as a low-cost backup path for when DX fails, not as the primary link for large, steady-state transfers.
+- High Resiliency = one connection at multiple DX locations; Maximum Resiliency = separate connections terminating on separate devices at more than one location.
+
+## Real-world use case
+
+A media company transferring hundreds of terabytes daily between its on-premises data center and AWS provisions Direct Connect for consistent, low-latency bandwidth, with a Site-to-Site VPN configured as an automatic failover path if the DX link goes down.
+
+## Architecture Diagrams
+
+![Direct Connect: private/public virtual interfaces from a customer router, through a DX location, into an AWS VPC's Virtual Private Gateway.](../../assets/domain-3-performing/direct-connect-diagram.png)
+*Source: course slide 748*
+
+![High resiliency (multiple connections, one DX location) vs. maximum resiliency (multiple connections terminating at separate devices in separate DX locations).](../../assets/domain-3-performing/direct-connect-resiliency-models.png)
+*Source: course slide 752*

@@ -35,3 +35,15 @@
 |---|---|---|
 | Free trial | **30 days** | |
 | Core input sources | CloudTrail, VPC Flow Logs, DNS Logs | optional: EKS, RDS/Aurora, EBS, Lambda, S3 Data Events |
+
+## Exam key points
+
+- GuardDuty is behavioral threat *detection* (anomalies in API calls, network, DNS); it does not scan for vulnerabilities (that's Inspector) and does not classify data sensitivity (that's Macie)
+- Enable with one click, no agents to install, and no need to manually turn on the underlying CloudTrail/VPC Flow Logs/DNS logs it consumes — it reads them automatically once enabled
+- Findings route to EventBridge for automated response (Lambda/SNS), which is the standard "notify/react in real time" answer
+- Has a dedicated finding type for cryptocurrency mining and for DNS-based data exfiltration — recognizable exam scenario keywords
+- Feeds Security Hub but doesn't aggregate findings from other services itself
+
+## Real-world use case
+
+A startup enables GuardDuty across its AWS account and it flags an EC2 instance suddenly making thousands of DNS queries encoding small chunks of data — a classic sign of a compromised instance exfiltrating data — triggering an EventBridge rule that automatically isolates the instance's security group and pages the on-call engineer.

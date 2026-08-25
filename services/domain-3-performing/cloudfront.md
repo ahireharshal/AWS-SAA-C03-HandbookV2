@@ -42,3 +42,23 @@
 | Field-level encryption | protects specific sensitive fields through to origin | *(gk)* |
 | Lambda@Edge max execution time (viewer request/response) | **5 seconds** *(web)* | CloudFront Functions are lighter-weight and faster (sub-ms) *(web)* |
 | Price Classes | All / **200** / **100** — limits edge locations used to control cost *(web)* | Not explicit in slides |
+
+## Exam key points
+
+- CloudFront vs Global Accelerator: CloudFront caches HTTP(S)/cacheable content at edge locations with a TTL; Global Accelerator is for static anycast IPs and non-HTTP TCP/UDP traffic (gaming, VoIP, IoT MQTT) needing fast deterministic failover.
+- Use Origin Access Control (OAC), the current recommended mechanism, to lock an S3 origin down to CloudFront only — legacy OAI still appears as a distractor on older-style questions *(gk)*.
+- CloudFront Functions = lightweight JS running at every edge location for simple viewer request/response tweaks; Lambda@Edge = heavier logic that can also touch origin request/response, at higher latency cost.
+- CloudFront is a read-mostly cache bound by a TTL, not a real-time replication mechanism — real-time multi-region data availability is an S3 Cross-Region Replication problem, not a CDN problem.
+- Cache Invalidation forces a refresh before TTL expiry when the origin changes but users still see stale content.
+
+## Real-world use case
+
+Netflix stores video assets at an origin and uses CloudFront to cache and stream them from edge locations close to viewers around the world, cutting buffering and latency compared to serving every request from a single origin region.
+
+## Architecture Diagrams
+
+![CloudFront edge locations serving an S3 origin, secured with Origin Access Control (OAC) plus a bucket policy that only authorizes the distribution.](../../assets/domain-3-performing/cloudfront-s3-origin.png)
+*Source: course slide 339*
+
+![CloudFront with an ALB or EC2 origin over the public network - the origin's security group must allow CloudFront's public edge-location IPs (or the ALB's SG, if the ALB is the direct origin).](../../assets/domain-3-performing/cloudfront-alb-ec2-origin.png)
+*Source: course slide 342*

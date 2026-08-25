@@ -29,3 +29,15 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Slides don't give hard numeric limits for the ML services; kept as a compact overview per instructions |
+
+## Exam key points
+
+- Direction matters: Transcribe = speech → text, Polly = text → speech. Getting this backwards is the single most common trap.
+- Kendra = natural-language document search (unstructured PDFs/HTML/FAQs); it is NOT the answer for structured/SQL-like search over logs or tables — that's Athena or OpenSearch.
+- Rekognition = images/video; Comprehend = text/NLP; Comprehend Medical = clinical/PHI-specific text — pick by input media type first.
+- All of these (Rekognition, Comprehend, Textract, Polly, Transcribe, Translate, Lex, Kendra, Personalize, Forecast, Fraud Detector) are pre-trained/managed APIs you call, not custom model builders — the moment a question says "build/train/deploy a custom model," the answer is SageMaker.
+- Lex is the same underlying tech as Alexa and is the go-to for building a conversational chatbot/call-center bot with intent recognition.
+
+## Real-world use case
+
+A media company uses Amazon Rekognition to automatically tag objects, scenes, and celebrities in its video archive, Amazon Transcribe to generate searchable transcripts and closed captions from the audio track, and Amazon Translate to localize the captions into multiple languages for international audiences — without training any custom ML models.

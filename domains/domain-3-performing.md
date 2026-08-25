@@ -98,6 +98,25 @@ Covers storage/compute/database/network performance and data ingestion & transfo
 
 > **Decision Rule:** Need ordered replay by multiple independent consumers or real-time analytics → Kinesis. Simple decouple-and-delete-once semantics → SQS.
 
+## Architecture Diagrams
+
+Multi-service reference patterns that don't belong to a single service file:
+
+![Adding a public serverless REST API: CloudFront (OAC) → API Gateway → Lambda → DynamoDB, with DAX as a caching layer.](../assets/domain-3-performing/serverless-public-rest-api-pattern.png)
+*Source: course slide 501.*
+
+![User Welcome email flow: the serverless REST API pattern above, extended with a DynamoDB Stream invoking a Lambda that sends email via SES.](../assets/domain-3-performing/serverless-user-welcome-email-flow.png)
+*Source: course slide 503.*
+
+![Thumbnail Generation flow: photo upload to S3 (via Transfer Acceleration) triggers a Lambda that writes a thumbnail back to S3 and optionally notifies via SQS/SNS.](../assets/domain-3-performing/serverless-thumbnail-generation-flow.png)
+*Source: course slide 504.*
+
+![Microservices environment: Route 53 routing to independent service stacks (ELB+ECS, API Gateway+Lambda, ELB+EC2 Auto Scaling), each with its own data store.](../assets/domain-3-performing/microservices-environment-pattern.png)
+*Source: course slide 507.*
+
+![Big Data ingestion pipeline: IoT devices → Kinesis Data Streams → Firehose → S3, queried by Athena and loaded into Redshift/QuickSight for reporting.](../assets/domain-3-performing/big-data-ingestion-pipeline.png)
+*Source: course slide 558 — spans Kinesis, Firehose, S3, Athena, Lambda, Redshift, and QuickSight.*
+
 ## Coverage gaps
 
 See [../README.md](../README.md#coverage-gap-analysis) for the full cross-check against the SAA-C03 service checklist.

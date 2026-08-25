@@ -53,3 +53,15 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Required IAM permission for Service Roles | **iam:PassRole** | Needed by the user creating/updating the stack |
+
+## Exam key points
+
+- CloudFormation Service Roles let you grant users the ability to run a stack (e.g. create a VPC + EC2 + RDS) without granting them direct IAM permission on VPC/EC2/RDS themselves — this is the classic least-privilege exam scenario for CFN.
+- Always run a Change Set before updating a stack in production — it previews create/update/delete/replace impact so you don't get surprised by an unintended resource replacement.
+- StackSets deploy one template across multiple accounts AND multiple regions from a single operation — the answer whenever a question needs consistent infra across an AWS Organization.
+- Drift Detection catches manual/out-of-band changes made outside CloudFormation — it flags divergence, it does not auto-remediate it.
+- CloudFormation manages AWS resource provisioning, not application-level configuration — that's Systems Manager Parameter Store or similar.
+
+## Real-world use case
+
+An enterprise with dozens of AWS accounts across an AWS Organization uses CloudFormation StackSets to roll out a standard security baseline (CloudTrail, GuardDuty, a mandatory VPC layout) to every account and region in one operation, and uses Change Sets in each account's CI/CD pipeline so engineers can review exactly what a template update will create, modify, or delete before it goes live.

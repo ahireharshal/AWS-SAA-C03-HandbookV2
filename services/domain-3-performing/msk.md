@@ -47,3 +47,19 @@
 |---|---|---|
 | Multi-AZ HA | Up to **3 AZ** | Cluster deployed in your VPC |
 | Default message size | **1 MB** | Configurable higher, e.g. **10 MB** |
+
+## Exam key points
+
+- MSK = Kafka-API-compatible; Kinesis = proprietary AWS API. Any question mentioning Kafka Connect, the Kafka Streams API, or migrating an existing Kafka app points to MSK, not Kinesis.
+- Even MSK Serverless still has broker/cluster-level Kafka concepts (topics, partitions) — if the scenario wants the absolute simplest AWS-native streaming with zero cluster mindset, Kinesis Data Streams is the better fit.
+- MSK has no built-in delivery-to-destination like Firehose — landing streaming data into S3/Redshift/OpenSearch without custom consumer code still means Kinesis Data Firehose, even in an otherwise Kafka-based architecture.
+- Kafka's unit of parallelism is topic partitions (can only be added, never split/merged); Kinesis's unit is shards (can be split and merged) — a subtle scaling-behavior distinction the exam likes to probe.
+
+## Real-world use case
+
+A company already runs Apache Kafka on-premises for event streaming between microservices and wants to lift-and-shift to AWS without rewriting producer/consumer code or losing Kafka Connect integrations; Amazon MSK gives them a managed Kafka cluster that's protocol-compatible with their existing applications.
+
+## Architecture Diagrams
+
+![Apache Kafka/MSK cluster: producers write to topics/partitions spread across brokers, consumers poll and read independently.](../../assets/domain-3-performing/msk-kafka-high-level.png)
+*Source: course slide 554*

@@ -38,3 +38,20 @@
 | Default event bus | Provided per account | Custom event buses can also be created |
 | Event archive retention | Indefinite or set period | Configurable per archive |
 | Cross-account/region access | Via resource-based policy on the event bus | |
+
+## Exam key points
+
+- EventBridge (formerly CloudWatch Events) is the answer for content-based routing across many AWS/SaaS/custom sources with schema discovery — SNS is simpler pub/sub without a schema registry, SQS is a plain queue, and Kinesis is for high-throughput ordered streaming with shard-based replay.
+- Event Pattern rules react to specific API activity captured by CloudTrail (e.g. a root sign-in, a security group change) — this is the "detect a specific AWS API call and notify" pattern.
+- Schedule (cron) rules replace/extend CloudWatch's old scheduled-event feature for running Lambda/ECS tasks on a fixed interval.
+- Archive + Replay lets you resend past events to targets for reprocessing — coarser-grained than Kinesis's shard-based replay but simpler to use.
+- Resource-based policies on an event bus enable a central "aggregator" account that ingests events from every account/region in an AWS Organization.
+
+## Real-world use case
+
+A company centralizes security monitoring by having EventBridge rules in every member account of its AWS Organization forward CloudTrail-sourced events — like IAM root sign-ins or unauthorized security group changes — into a central security account's event bus, which then routes matching events to an SNS topic that pages the on-call security engineer.
+
+## Architecture Diagrams
+
+![API calls logged by CloudTrail trigger EventBridge rules, which notify via SNS - used to react to specific API activity (e.g. a security group change).](../../assets/domain-2-resilient/eventbridge-cloudtrail-api-call-flow.png)
+*Source: course slide 611*

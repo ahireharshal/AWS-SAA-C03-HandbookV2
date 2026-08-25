@@ -32,3 +32,15 @@
 |---|---|---|
 | Protocols supported | **SFTP, FTPS, FTP, AS2** *(web)* | All land data in S3 or EFS |
 | Storage backends | **S3, EFS** | — |
+
+## Exam key points
+
+- Landing zone is always S3 or EFS — Transfer Family is a managed protocol front-end, not its own storage
+- Supports SFTP, FTPS, FTP, and AS2; FTP-only endpoints must be VPC-hosted (not public), unlike SFTP/FTPS *(from slides)*
+- Authentication can use IAM-based service-managed users, or delegate to an existing identity provider (Active Directory, LDAP, Okta, Cognito, custom) — a common exam angle is "keep existing AD/LDAP users" without rebuilding an SFTP server
+- Distinguish from DataSync: Transfer Family is a protocol endpoint for individual client sessions (partners uploading/downloading files); DataSync is an agent-based bulk background sync job — both land data in S3/EFS but solve different problems
+- Fully managed and Multi-AZ — no servers to patch or scale yourself, unlike self-hosting an SFTP server on EC2
+
+## Real-world use case
+
+A logistics company's external vendors have used SFTP for a decade to drop EDI files for processing. Rather than rewriting those partner integrations, the company stands up AWS Transfer Family with SFTP endpoints authenticating against its existing Active Directory, landing every uploaded file directly in S3 for downstream processing — with zero changes required on the vendor side.

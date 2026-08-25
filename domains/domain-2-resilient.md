@@ -81,6 +81,11 @@ Covers loose coupling/decoupling, high availability/fault tolerance, disaster re
 
 > **Decision Rule:** HTTP(S) routing by path/host → ALB. Millions of req/s, static IP, non-HTTP protocols → NLB. Inserting a security appliance transparently in the traffic path → GWLB.
 
+## Architecture Diagrams
+
+![Classic 3-tier web app: Route 53 → ELB (public subnet) → Auto Scaling EC2 (private subnet) → RDS + ElastiCache (data subnet).](../assets/domain-2-resilient/web-app-3-tier-architecture.png)
+*Source: course slide 260 — spans Route 53, ELB, EC2 Auto Scaling, RDS, and ElastiCache; see also [elb.md](../services/domain-2-resilient/elb.md).*
+
 ## Coverage gaps
 
 See [../README.md](../README.md#coverage-gap-analysis) for the full cross-check against the SAA-C03 service checklist.

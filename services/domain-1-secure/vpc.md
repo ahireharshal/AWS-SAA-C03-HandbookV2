@@ -114,3 +114,39 @@
 | Default VPC private range (AWS) | **172.16.0.0/12** | Default VPC uses this RFC1918 block |
 | Private IPv4 ranges | **10.0.0.0/8**, **172.16.0.0/12**, **192.168.0.0/16** | RFC 1918 |
 | NACL rule number range | **1–32766** | Lower number = higher precedence |
+
+## Exam key points
+
+- Security Groups = instance-level, stateful, allow-only; NACLs = subnet-level, stateless, allow AND deny — if the question needs to explicitly block a single IP/CIDR, it must be a NACL, since Security Groups can't deny
+- Gateway Endpoints (S3/DynamoDB only) are free and the default exam answer for private S3/DynamoDB access; Interface Endpoints (PrivateLink) cost money and are needed for most other services or cross-region/on-prem access
+- VPC Peering is non-transitive — a mesh of many peered VPCs doesn't scale; Transit Gateway is the answer once peering connections start multiplying
+- A NAT Gateway is HA only within its own AZ — one per AZ is required for true multi-AZ fault tolerance; a NAT Instance needs a manual ASG-based failover and has EC2-instance-type-limited bandwidth
+- Flow Logs troubleshooting shortcut: inbound REJECT means check both NACL and SG; inbound ACCEPT but outbound REJECT means the problem is the NACL only (SGs are stateful so they wouldn't reject the return leg)
+- A subnet is tied to exactly one AZ; span multiple subnets across AZs for HA, and remember AWS reserves 5 IPs per subnet
+
+## Real-world use case
+
+A three-tier web application deploys its web servers in public subnets (with a route to the Internet Gateway), its application and database tiers in private subnets across two AZs, uses NAT Gateways (one per AZ) for outbound patching traffic, and a Gateway Endpoint for free private access from the app tier to an S3 bucket holding static assets — with Security Groups locking down which tier can talk to which, and NACLs providing a coarse subnet-level backstop.
+
+## Architecture Diagrams
+
+![Full VPC layout in one diagram: public/private subnets, IGW, NAT Gateway, route tables, NACLs, security groups, VPC endpoints, Transit Gateway, Site-to-Site VPN, and Direct Connect.](../../assets/domain-1-secure/vpc-components-diagram.png)
+*Source: course slide 698*
+
+![NAT Gateway deployed per-AZ (with its own route table) for high availability - a NAT Gateway itself is AZ-scoped, not automatically multi-AZ.](../../assets/domain-1-secure/vpc-nat-gateway-high-availability.png)
+*Source: course slide 718*
+
+![VPC Peering: a direct, non-transitive connection between two VPCs with per-subnet route table entries pointing at the peering connection.](../../assets/domain-1-secure/vpc-peering-layout.png)
+*Source: course slide 731*
+
+![Gateway Endpoint (S3/DynamoDB, via route table) vs. Interface Endpoint (PrivateLink ENI in a subnet) inside a VPC.](../../assets/domain-1-secure/vpc-endpoints-gateway-interface.png)
+*Source: course slide 732*
+
+![Three common Flow Logs consumption patterns: CloudWatch Logs Insights, CloudWatch Alarm to SNS, and S3 to Athena/QuickSight.](../../assets/domain-1-secure/vpc-flow-logs-architectures.png)
+*Source: course slide 741*
+
+![Egress-only Internet Gateway - the IPv6 equivalent of a NAT Gateway, allowing outbound-only traffic.](../../assets/domain-1-secure/vpc-egress-only-internet-gateway.png)
+*Source: course slide 763*
+
+![Bastion host in a public subnet used to SSH into private-subnet EC2 instances; its security group is the only one allowed inbound from the corporate CIDR.](../../assets/domain-1-secure/vpc-bastion-host-layout.png)
+*Source: course slide 712*

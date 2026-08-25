@@ -37,3 +37,16 @@
 |---|---|---|
 | Endpoint types | Edge-Optimized, Regional, Private | Edge-Optimized is the default |
 | Edge-Optimized cert region requirement | **us-east-1** | Regional endpoint cert must be in the API's own region |
+
+## Exam key points
+
+- Edge-Optimized still runs the API in one region — it only routes client requests through CloudFront edge locations; it is not a multi-region deployment.
+- Regional + your own CloudFront distribution gives more control over caching/behaviors than Edge-Optimized, which is why it's the answer when a question wants custom CDN control in front of a regional API.
+- Private endpoint type requires an interface VPC endpoint plus a resource policy — it is the only type not reachable from the public internet.
+- Auth choice signals: IAM roles → internal/AWS-to-AWS callers; Cognito User Pools → external/mobile end users; Lambda (custom) authorizer → custom token/header schemes (e.g. OAuth from a 3rd party).
+- API Gateway is the API layer only — it doesn't vend AWS credentials or do identity federation itself; that's Cognito Identity Pools.
+- Usage Plans + API Keys throttle/meter per customer; method-level throttling and account-level limits protect the backend regardless of caller.
+
+## Real-world use case
+
+A mobile app startup builds its backend as a set of Lambda functions and fronts them with API Gateway using a Regional endpoint, Cognito User Pools for user sign-in/sign-up, and response caching enabled to cut down on repeated Lambda invocations for frequently-read data — a classic serverless mobile-backend pattern with no servers to manage.

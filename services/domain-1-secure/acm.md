@@ -36,3 +36,15 @@
 | Imported cert expiration event start | **45 days** before expiry | configurable |
 | Public cert cost | **Free** | |
 | Edge-optimized API Gateway cert region requirement | **us-east-1** | must match CloudFront |
+
+## Exam key points
+
+- DNS validation (via a CNAME record, ideally in Route 53) is preferred over email validation because it's automatable and doesn't depend on WHOIS contact addresses
+- Auto-renewal only applies to ACM-generated certificates; anything imported must be manually replaced before it expires
+- Regional endpoint certs must sit in the same region as the API stage, but edge-optimized API Gateway (and CloudFront) always need the cert in us-east-1 regardless of where the API actually runs
+- ACM is for in-flight/TLS encryption only — don't confuse it with KMS, which handles at-rest data encryption
+- Private certificates (via ACM Private CA) are not free, unlike public ones *(gk)*
+
+## Real-world use case
+
+A SaaS company fronts its Application Load Balancer with a free ACM public certificate for `app.example.com`, using DNS validation through Route 53 so the certificate renews automatically forever without anyone having to buy or manually reinstall a certificate from a third-party CA.

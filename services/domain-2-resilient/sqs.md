@@ -44,3 +44,16 @@
 | FIFO throughput without batching | **300 msg/s** | |
 | FIFO throughput with batching | **3,000 msg/s** | |
 | SQS FIFO ordering scope | Per Message Group ID | Mandatory parameter for FIFO |
+
+## Exam key points
+
+- SQS is point-to-point/pull (one message consumed once); if a question needs one message delivered to many independent receivers, that's SNS pub/sub, not SQS.
+- Standard queues give unlimited throughput but best-effort ordering and possible duplicate delivery; FIFO queues give strict ordering (per Message Group ID) and exactly-once processing but cap throughput at 300/3,000 msg/s — trade-off is the exam's favorite SQS question.
+- Visibility timeout (default 30s) is how long a message is hidden from other consumers after being polled, not a retention setting — if processing takes longer than the timeout, the message reappears and can be processed twice.
+- A Dead-Letter Queue captures messages that fail processing repeatedly (isolates "poison pill" messages) — it's a redrive policy on the source queue, not a separate service.
+- Long polling (WaitTimeSeconds up to 20s) reduces empty responses and API call cost versus short polling — a cost-optimization angle that shows up in "reduce SQS costs" questions.
+- Max message size is 1 MB; for larger payloads, store the object in S3 and pass a pointer/reference through the queue (the SQS Extended Client pattern).
+
+## Real-world use case
+
+A video-encoding platform lets users upload videos that need transcoding; upload events are pushed into an SQS queue so a fleet of worker EC2 instances (scaled by an Auto Scaling Group watching `ApproximateNumberOfMessages`) can pull and process jobs at their own pace, absorbing sudden spikes — like 1,000 uploads at once during a viral moment — without overwhelming the encoding backend.

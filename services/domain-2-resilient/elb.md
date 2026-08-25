@@ -45,3 +45,20 @@
 | ALB target types | EC2, ECS tasks, Lambda, IP addresses (must be private) | — |
 | NLB target types | EC2, IP addresses (private), Application Load Balancer | Health checks support TCP, HTTP, HTTPS |
 | GWLB target types | EC2, IP addresses (private) | — |
+
+## Exam key points
+
+- Layer clue is the fastest way to pick: ALB = Layer 7 (path/host routing, needs HTTP semantics), NLB = Layer 4 (raw TCP/UDP, static IP, extreme performance), GWLB = Layer 3 (transparent inline appliances via GENEVE).
+- Only NLB gives you a static IP per AZ (assignable as an Elastic IP) — pick NLB whenever a question requires a fixed IP for a load balancer (e.g. allow-listing by IP on a partner firewall).
+- SNI-based multi-domain HTTPS works on ALB and NLB (and CloudFront) but NOT on the legacy Classic Load Balancer — a classic "why not CLB" distractor.
+- Cross-Zone Load Balancing is on by default and free on ALB; on NLB/GWLB it's off by default and costs inter-AZ data transfer when enabled.
+- GWLB is for chaining third-party virtual appliances (firewalls, IDS/IPS) transparently in front of a VPC — it's not a substitute for ALB/NLB application traffic distribution.
+
+## Real-world use case
+
+A SaaS company runs a microservices app on ECS behind an Application Load Balancer that routes `/api/orders` and `/api/users` to different target groups by path, while a separate Network Load Balancer with a static IP fronts a high-throughput TCP-based IoT ingestion service that a partner's firewall allow-lists by that fixed address.
+
+## Architecture Diagrams
+
+![Classic 3-tier web app: Route 53 -> ELB (public subnet) -> Auto Scaling EC2 (private subnet) -> RDS + ElastiCache (data subnet).](../../assets/domain-2-resilient/web-app-3-tier-architecture.png)
+*Source: course slide 260*

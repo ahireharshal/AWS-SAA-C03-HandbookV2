@@ -38,3 +38,14 @@
 | HA AZs | **3 AZ** | Fully managed replication |
 | Max read replicas | **15** | Same figure quoted for Aurora *(gk)* |
 | Query latency | **Milliseconds** | Even across billions of relations |
+
+## Exam key points
+
+- Neptune vs DynamoDB: the tell is "relationships/connections between records" (friends-of-friends, fraud rings, recommendation paths) — DynamoDB is fast at key-value lookups but does not efficiently traverse many-hop relationships the way a graph database does.
+- Neptune vs OpenSearch: Neptune is not a search engine — free-text or partial-match search over unstructured content is OpenSearch's job, not Neptune's, even though both can sit "next to" a primary database.
+- Neptune Streams exposes an ordered, no-duplicate, real-time change log via HTTP REST — the pattern to know for syncing graph changes out to S3, OpenSearch, or ElastiCache.
+- HA is 3 AZs with up to 15 read replicas, mirroring the same numbers quoted for Aurora — easy to mix up on a numeric question.
+
+## Real-world use case
+
+A social network needs to answer "friends of friends who also like X" queries and detect fraud rings based on shared payment methods or devices; Neptune models users, connections, and transactions as a graph so these multi-hop relationship queries run in milliseconds instead of requiring expensive multi-table joins in a relational database.

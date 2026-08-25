@@ -57,3 +57,14 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | — | No hard numbers surfaced in source material; all facts *(gk)* |
+
+## Exam key points
+
+- Keep the three straight by role: Artifact = download AWS's own compliance reports; Audit Manager = build evidence for YOUR compliance audit; Detective = investigate the root cause after a GuardDuty (or other) finding *(gk)*
+- Artifact is read-only and free — no data of yours is stored there, it's purely AWS-authored documents (SOC, PCI, ISO, BAA/NDA agreements) *(gk)*
+- Audit Manager automates evidence collection by pulling from CloudTrail, Config, and Security Hub against a chosen framework (e.g., PCI DSS, GDPR) *(gk)*
+- Detective builds a graph/visualization from VPC Flow Logs, CloudTrail, and GuardDuty findings — it doesn't generate its own findings, it explains existing ones *(gk)*
+
+## Real-world use case
+
+After GuardDuty flags a suspicious EC2 instance making unusual API calls, a security analyst pivots into Amazon Detective to visualize that instance's full activity graph over the past two weeks and quickly identify which IAM role and external IP were involved, while separately the compliance team uses AWS Artifact to hand the company's SOC 2 report to a customer's procurement team.

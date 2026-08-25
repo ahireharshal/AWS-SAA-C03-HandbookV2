@@ -36,3 +36,21 @@
 | Max IPs per IP Set | **10,000** | use multiple rules/sets for more |
 | Web ACL scope | Regional, except **CloudFront** (global) | |
 | Layer protected | **Layer 7 (HTTP)** | |
+
+## Exam key points
+
+- WAF = L7 HTTP-specific exploits (SQLi, XSS, bad bots, rate-limiting); Shield = L3/L4 volumetric DDoS; Network Firewall = general L3-L7 VPC-wide filtering for all protocols — match the attack layer/type in the question to the right service
+- WAF cannot protect a Network Load Balancer directly (NLB is L4) — put an ALB behind it, or front the NLB with Global Accelerator plus WAF on an ALB elsewhere
+- Web ACLs are regional except for CloudFront, which is global — a common "where do I attach this" trap
+- Blocking by client IP must happen at the WAF layer in front of CloudFront, not at an ALB's Security Group/NACL, because those only ever see CloudFront's own IPs, not the original client's
+- Rule Groups let you reuse the same rule set across multiple Web ACLs instead of duplicating rules
+- Managing WAF consistently across many accounts requires AWS Firewall Manager — native WAF is scoped per Web ACL/account
+
+## Real-world use case
+
+An e-commerce site under a wave of credential-stuffing bot traffic attaches a WAF Web ACL to its CloudFront distribution with a rate-based rule limiting requests per IP and a managed rule group blocking known bad bot signatures, stopping the attack at the edge before it ever reaches the origin ALB.
+
+## Architecture Diagrams
+
+![Why an IP block must sit at WAF in front of CloudFront: an ALB-level NACL/SG block only sees CloudFront's own IPs, not the client's.](../../assets/domain-1-secure/waf-blocking-ip-alb-cloudfront-layers.png)
+*Source: course slide 814*

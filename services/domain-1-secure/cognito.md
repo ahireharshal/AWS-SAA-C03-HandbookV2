@@ -32,3 +32,15 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Cognito components | **User Pools** (authentication/directory) vs **Identity Pools** (authorization/temp AWS creds) | *(gk)* |
+
+## Exam key points
+
+- User Pools = authentication (who is this user, sign-up/sign-in, hosted UI, MFA); Identity Pools = authorization (temporary AWS credentials via STS for that authenticated — or even guest — user)
+- Cognito is for your app's end customers; IAM Identity Center is for your own workforce logging into AWS accounts/consoles — never swap the two on the exam
+- Identity Pools can grant temporary AWS credentials even to unauthenticated ("guest") users if configured to allow it *(gk)*
+- Cognito User Pools plug directly into API Gateway and ALB as an authorizer, avoiding custom auth code
+- Underneath, Identity Pools still rely on STS to mint the temporary credentials — Cognito is the front door, STS is the mechanism
+
+## Real-world use case
+
+A mobile photo-sharing app uses a Cognito User Pool so customers can sign up and log in with email/password or Google/Facebook, then uses an Identity Pool to hand each authenticated user temporary credentials scoped to only upload photos into their own folder in an S3 bucket.

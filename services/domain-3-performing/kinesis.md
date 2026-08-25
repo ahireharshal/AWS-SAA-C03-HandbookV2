@@ -49,3 +49,23 @@
 |---|---|---|
 | Message size limit | **1 MB** | Data Streams |
 | Firehose delivery latency | As low as **1 minute** | Near-real-time batch delivery to S3 |
+
+## Exam key points
+
+- Kinesis vs SQS: Kinesis keeps data available for replay by multiple independent consumers (ordered, sharded); SQS is a point-to-point queue where a message is deleted once consumed — pick Kinesis whenever the question needs multiple consumers reading the same stream or reprocessing history.
+- Kinesis vs MSK: Kinesis is a proprietary AWS API; if the question requires actual Kafka compatibility (Kafka Connect, existing Kafka client code), the answer is MSK, not Kinesis, even though both are "streaming."
+- Data Streams requires you to write and manage consumers (Lambda, EC2, KDA); Firehose is the answer when the question wants zero custom consumer code and near-real-time delivery straight into S3/Redshift/OpenSearch.
+- Managed Service for Apache Flink reads from Kinesis Data Streams or MSK, but NOT from Firehose — a detail that trips up "real-time SQL/Flink transform" questions if Firehose is in the chain.
+- Record size limit is 1 MB per record on Data Streams — a common numeric-question trap.
+
+## Real-world use case
+
+A ride-hailing app ingests millions of GPS location pings per second from driver phones into a Kinesis Data Stream, where a Lambda consumer computes live ETA updates while a second, independent consumer archives raw pings to S3 via Firehose for later batch analytics — both consumers read the same stream without interfering with each other.
+
+## Architecture Diagrams
+
+![Kinesis Data Streams ingesting from producers (clickstreams, IoT, app logs) for real-time consumption by Lambda, EMR, Firehose, or Managed Service for Apache Flink.](../../assets/domain-3-performing/kinesis-data-streams-flow.png)
+*Source: course slide 405*
+
+![Firehose batching and optionally transforming records via Lambda before near-real-time delivery to S3, Redshift, OpenSearch, or a 3rd-party/HTTP destination.](../../assets/domain-3-performing/kinesis-data-firehose-flow.png)
+*Source: course slide 408*

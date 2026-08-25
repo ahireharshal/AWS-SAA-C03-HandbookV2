@@ -64,3 +64,14 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Source material doesn't give hard capacity numbers for these three; content marked *(gk)* where not from slides |
+
+## Exam key points
+
+- Outposts = AWS hardware installed in your own data center (you own physical security); Wavelength = AWS compute embedded inside telco 5G networks; Local Zones = AWS-operated sites in metro areas — all three extend a Region closer to something
+- None of the three provides cross-location failover — each connects back to a parent Region, it doesn't replace it
+- Choose by what needs to be close: on-prem systems/data residency → Outposts; mobile/5G devices → Wavelength; end users in a specific city → Local Zones
+- Local Zones and Wavelength Zones are opt-in extensions of an existing Region/VPC; Outposts is physical rack hardware you order and host yourself
+
+## Real-world use case
+
+A hospital must keep patient imaging data physically on-site for regulatory reasons while still using familiar AWS APIs and tooling. It deploys an AWS Outposts rack in its own data center, running EC2/EBS/S3 locally through the same consoles/CLI as the cloud, while non-sensitive workloads stay in the parent AWS Region.

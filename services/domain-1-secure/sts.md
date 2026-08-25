@@ -33,4 +33,16 @@
 | Metric | Value | Notes |
 |---|---|---|
 | Default AssumeRole session duration | **1 hour** (max up to **12 hours**, role-dependent) | *(gk)* |
-| Federation token max duration | **36 hours** *(gk)* | verify current limits |
+| Federation token max duration | **36 hours** | confirmed: 900s min, 129,600s (36h) max, default 12h *(web)* |
+
+## Exam key points
+
+- STS is the underlying mechanism behind both IAM Identity Center and Cognito Identity Pools — whenever "temporary credentials" appear in a question, STS is doing the work even if another service is the front door
+- `AssumeRole` is the default answer for cross-account access without sharing long-term keys; add an External ID when a third party (e.g., a SaaS vendor) needs access, to prevent the confused-deputy problem
+- STS is not a login/SSO portal for humans — it only issues credentials; the login UI/experience is IAM Identity Center's job
+- Credentials from STS always expire automatically — if a scenario needs permanent, non-expiring programmatic access with no role support, STS is the wrong tool
+- Root user federation/assumed sessions are capped at 1 hour, tighter than the general 12-hour default / 36-hour max for IAM users and roles
+
+## Real-world use case
+
+A SaaS monitoring vendor needs read-only access to a customer's AWS account; instead of the customer sharing IAM user credentials, the customer creates an IAM Role with a trust policy scoped to the vendor's AWS account ID and a unique External ID, and the vendor calls `AssumeRole` via STS to get short-lived credentials scoped to exactly what's needed — eliminating the confused-deputy risk of a shared or guessable role.

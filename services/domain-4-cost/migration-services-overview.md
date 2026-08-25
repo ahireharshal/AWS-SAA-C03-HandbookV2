@@ -57,3 +57,15 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | These are project/tooling services without hard numeric limits emphasized in the source material |
+
+## Exam key points
+
+- Application Discovery Service only gathers information (agentless VM inventory or agent-based process/network data) — it never moves anything
+- MGN (Application Migration Service) is the current AWS-recommended lift-and-shift tool, replacing the deprecated Server Migration Service (SMS) — if a question mentions SMS, the modern answer is MGN
+- MGN replicates whole servers (any OS/platform) into a low-cost staging area, then cuts over — it is not database-schema-aware (that's DMS + SCT)
+- Migration Hub is purely a tracking/aggregation dashboard across Discovery, DMS, and MGN — it doesn't perform migrations itself
+- Typical exam-tested sequence: Discover (Application Discovery Service) → Track (Migration Hub) → Migrate (MGN for servers, DMS for databases)
+
+## Real-world use case
+
+An enterprise IT team planning a large data-center exit first runs AWS Application Discovery Service (agentless connector) for a month to map server utilization and dependencies, uses Migration Hub to consolidate that data, then migrates application servers with MGN and the underlying databases with DMS — tracking every wave's progress from a single Migration Hub dashboard.

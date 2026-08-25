@@ -42,3 +42,21 @@
 | Storage Auto Scaling trigger — free storage threshold | **< 10%** of allocated storage | Must also persist **5 minutes**, and **6 hours** must have passed since last modification |
 | RDS Proxy failover time reduction | up to **66%** | Serverless, autoscaling, Multi-AZ |
 | Hosted zone cost | N/A | See Route 53 file |
+
+## Exam key points
+
+- Multi-AZ = SYNC standby for DR/failover only, same DNS endpoint, never queried directly — it does NOT help read scaling. Read Replicas = ASYNC, offload SELECT traffic, and are NOT automatic DR failover targets unless the replica itself is Multi-AZ-enabled. This distinction is the single most-tested RDS concept.
+- Encryption must be set at launch time; you cannot encrypt an existing unencrypted instance in place — snapshot it and restore as encrypted instead. An unencrypted master also can't have encrypted read replicas.
+- RDS Proxy pools connections (great for Lambda-to-RDS bursty connection patterns) and cuts failover time up to 66% — it's a connection-management/failover-speed tool, not a scaling tool.
+- Point-in-Time Restore works because transaction logs are backed up every 5 minutes, restorable back to any point within the retention window (1–35 days).
+- For 5x MySQL / 3x Postgres performance or storage scaling to 256 TB, the answer is Aurora, not RDS — RDS engines don't natively deliver that.
+- RDS Custom is the only RDS-family option that allows SSH/OS-level access, and only for Oracle and SQL Server.
+
+## Real-world use case
+
+An online banking application runs its transactional database on RDS PostgreSQL with a Multi-AZ deployment so that if the primary AZ fails, traffic automatically fails over to the synchronously-replicated standby with no data loss and no manual DNS change — while a separate Read Replica in another region serves nightly reporting queries without touching production capacity.
+
+## Architecture Diagrams
+
+![RDS Multi-AZ: synchronous replication to a standby in another AZ, with automatic DNS failover on the same endpoint name.](../../assets/domain-2-resilient/rds-multi-az-failover.png)
+*Source: course slide 167*

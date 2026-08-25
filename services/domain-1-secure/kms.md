@@ -40,3 +40,16 @@
 | Customer-managed key rotation | automatic (opt-in) & on-demand | |
 | Imported key rotation | **manual only**, via alias | |
 | Symmetric key algorithm | **AES-256** | |
+
+## Exam key points
+
+- Default answer for "encryption" whenever a native AWS service is involved and no exotic hardware/compliance requirement is stated; reach for CloudHSM only when the question explicitly demands single-tenant dedicated hardware
+- A KMS key cannot be used outside the region it was created in unless it's explicitly a Multi-Region Key — and even then, each replica is an independently managed key sharing the same key material/ID, not one true global key
+- Symmetric keys never leave KMS (all crypto ops happen via the API); asymmetric keys let you download the public key to encrypt outside AWS while the private key stays in KMS
+- Only Customer Managed Keys cost $1/month and support automatic annual rotation (opt-in) or on-demand rotation; AWS Managed Keys rotate automatically every year at no separate charge but you can't control the schedule; imported key material only supports manual rotation via alias-swapping
+- KMS manages keys, not secret values or rotation workflows for credentials — that's Secrets Manager (which itself uses KMS under the hood)
+- High-throughput operations (e.g., S3 SSE-KMS during large-scale replication) can hit KMS API request throttling limits — a common numeric-style exam trap
+
+## Real-world use case
+
+A healthcare company enables SSE-KMS on an S3 bucket storing patient records, using a Customer Managed Key with a custom key policy that restricts decryption to only the analytics application's IAM role, while all key usage is automatically logged to CloudTrail for HIPAA audit purposes.

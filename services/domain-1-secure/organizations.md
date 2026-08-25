@@ -55,3 +55,24 @@
 |---|---|---|
 | Member account org membership | **1 organization at a time** | |
 | SCP default behavior | **Implicit deny**, explicit allow required through the path | like IAM |
+
+## Exam key points
+
+- SCPs never apply to the management account — it always retains full admin power, no exceptions
+- SCPs set the *ceiling* of what's possible in an account/OU; they never grant permissions by themselves — an IAM policy inside the account must still separately allow the action
+- A deny anywhere in the OU hierarchy (management account down to the target account) always wins, regardless of allows elsewhere in the tree
+- Use SCPs for account/OU-wide restrictions (e.g., block a whole region); use IAM Permission Boundaries when scoping down a single user/role instead
+- Organizations handles billing/account/policy management, not identity or SSO login — that's IAM Identity Center
+- Control Tower sits on top of Organizations, using SCPs for preventive guardrails and Config for detective guardrails
+
+## Real-world use case
+
+A company organizes its AWS Organization into OUs for Production, Development, and Sandbox, then attaches an SCP to the Sandbox OU that denies all actions outside `us-east-1` and blocks any instance type larger than `t3.medium`, preventing developers from accidentally running up costs or violating data-residency rules — even if their own IAM permissions would otherwise allow it.
+
+## Architecture Diagrams
+
+![Example OU structures: organized by business unit, by environment lifecycle (Prod/Dev/Test), and by project.](../../assets/domain-1-secure/organizations-ou-examples.png)
+*Source: course slide 622*
+
+![SCP evaluation across an OU hierarchy - a deny at a higher OU always wins regardless of allows lower in the tree.](../../assets/domain-1-secure/organizations-scp-hierarchy.png)
+*Source: course slide 624*

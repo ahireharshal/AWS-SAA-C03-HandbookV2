@@ -32,3 +32,14 @@
 |---|---|---|
 | Data source scanned | **Amazon S3** | only |
 | Detection method | **ML + pattern matching** | for PII |
+
+## Exam key points
+
+- Macie's scope is S3 data content only — sensitive data discovery/classification (PII, credentials, financial data), not compute vulnerabilities (Inspector) or account-level threat behavior (GuardDuty)
+- If a question mentions RDS, DynamoDB, or on-prem data stores for PII discovery, Macie is not the direct answer — it only scans S3
+- Findings can be routed to EventBridge to trigger automated notification or remediation workflows
+- Uses a mix of ML and pattern matching to classify data, which is why it can catch PII beyond simple regex matches (e.g., contextual detection)
+
+## Real-world use case
+
+A company migrating legacy file shares into S3 runs Macie across the new buckets and it flags several objects containing unredacted social security numbers and credit card numbers that had been sitting in "temp" folders for years, letting the security team lock those buckets down before a compliance audit.

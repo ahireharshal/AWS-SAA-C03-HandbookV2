@@ -44,3 +44,16 @@
 | Logs -> S3 export availability delay | up to **12 hours** | not real-time; use Subscriptions instead |
 | CloudTrail-related log retention (via Insights) | N/A here — see CloudTrail file | |
 | Alarm states | **OK / INSUFFICIENT_DATA / ALARM** | |
+
+## Exam key points
+
+- Three different jobs, commonly confused: CloudWatch = metrics/logs/alarms/dashboards for performance; CloudTrail = who-did-what API audit trail; AWS Config = compliance/configuration-drift tracking over time.
+- Nothing lands in CloudWatch Logs automatically from an EC2 instance — the CloudWatch (Unified) Agent must be installed and configured first.
+- Standard metrics are 1-minute resolution; high-resolution custom metrics can go down to 1 second but cost more.
+- A CloudWatch Alarm on `StatusCheckFailed_System` can trigger EC2 Instance Recovery, which preserves the instance's private/public/Elastic IP.
+- Real-time log delivery requires CloudWatch Logs Subscriptions (to Kinesis/Lambda) — the S3 export path can take up to 12 hours and is not a real-time option.
+- Composite Alarms combine multiple alarm states with AND/OR — the answer whenever a scenario wants to reduce alarm noise/false positives.
+
+## Real-world use case
+
+An operations team sets a CloudWatch Alarm on ALB 5xx error rate that fires an SNS notification and triggers an Auto Scaling action, then uses CloudWatch Logs Insights afterward to query application logs across log groups to find the root cause.

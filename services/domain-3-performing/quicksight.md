@@ -40,3 +40,15 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Slides don't give hard numeric limits for QuickSight (pricing is per-session, not a fixed number) |
+
+## Exam key points
+
+- QuickSight visualizes; it does not run the underlying SQL analytics itself — a scenario needing the actual heavy querying/joins points to Athena or Redshift feeding QuickSight, not QuickSight alone.
+- QuickSight Users/Groups live entirely inside QuickSight's own permission model, separate from IAM — don't expect IAM policies to control per-user dashboard access directly.
+- SPICE is the in-memory engine that accelerates queries only for data that has been imported into QuickSight (vs. live/direct-query connections, which hit the source each time).
+- Column-Level Security (CLS) requires the Enterprise edition; Standard edition only has Users, not Groups or CLS — a distractor on "restrict which columns a group can see" questions.
+- A dashboard is a published, read-only snapshot of an analysis — anyone who can see a dashboard can also see its underlying data, which matters for a security/compliance scenario.
+
+## Real-world use case
+
+A SaaS company wants to give each of its enterprise customers an embedded analytics dashboard inside its own product, restricting some customers from seeing certain financial columns; QuickSight Enterprise edition with embedded dashboards and Column-Level Security lets them do this without building a custom BI tool.

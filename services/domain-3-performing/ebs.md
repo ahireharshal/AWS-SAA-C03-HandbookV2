@@ -54,3 +54,16 @@
 | EFS cost vs gp2 (comparison) | roughly **3x** gp2 cost | EFS is more expensive, pay-per-use |
 | EFS storage tier cost savings | over **90%** | Using lifecycle policies to move to IA/Archive tiers |
 | EFS Archive tier savings | **50%** cheaper | vs Standard tier |
+
+## Exam key points
+
+- EBS vs Instance Store: EBS persists independently of the instance and survives stop/start; Instance Store is ephemeral, faster raw local I/O, and loses data on stop/termination.
+- EBS vs EFS: EBS attaches to one instance at a time in one AZ (except same-AZ io1/io2 Multi-Attach); EFS is the multi-AZ, many-instances-at-once shared file system.
+- gp3 vs io2: default to gp3 for general workloads (IOPS/throughput scale independently of size, cheaper); reach for io2 Block Express only for mission-critical DBs needing sustained extreme IOPS or sub-ms latency.
+- On gp2 specifically, IOPS is tied to volume size (3 IOPS/GiB) — you can't raise IOPS without growing the volume, unlike gp3 where they're independent.
+- HDD volumes (st1/sc1) can never be boot volumes — only SSD types (gp2/gp3/io1/io2) can boot.
+- Moving a volume to another AZ, or encrypting an existing unencrypted volume, is always "snapshot → create new volume" (in the target AZ, or from an encrypted copy of the snapshot).
+
+## Real-world use case
+
+A relational database on EC2 needing sustained high IOPS with sub-millisecond latency runs on an io2 Block Express volume, while a companion log-processing job on the same account uses cheaper st1 HDD volumes for its throughput-heavy, sequential workload.

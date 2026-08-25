@@ -34,3 +34,15 @@
 |---|---|---|
 | Scope | **EC2, ECR container images, Lambda functions** only | |
 | Vulnerability database | **CVE** | |
+
+## Exam key points
+
+- Inspector is proactive vulnerability/CVE scanning; GuardDuty is reactive behavioral threat detection — don't swap them when a question mentions "unpatched software" vs "suspicious activity"
+- Scope is strictly EC2, ECR container images, and Lambda functions — it does not cover RDS, on-prem servers, or general S3 content (Macie territory)
+- Uses the existing SSM Agent on EC2, so no separate agent install is required there
+- Container images are scanned automatically as they're pushed to ECR, and Lambda functions as they're deployed — continuous, event-driven scanning rather than one-off scans
+- Produces a risk score per finding to help prioritize remediation, and feeds results into Security Hub
+
+## Real-world use case
+
+A DevOps team pushes a new Docker image to ECR as part of their CI/CD pipeline, and Inspector automatically scans it, flags a critical CVE in an outdated OpenSSL library, and sends the finding to Security Hub so the team blocks the deployment before it reaches production.

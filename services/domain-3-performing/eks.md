@@ -33,3 +33,14 @@
 |---|---|---|
 | Multi-region model | One EKS cluster per region | No native cross-region single cluster |
 | Node group types | Managed Node Groups, Self-Managed Nodes, Fargate | Managed/Self-Managed both support On-Demand or Spot |
+
+## Exam key points
+
+- EKS is the answer specifically when a scenario mentions "already using Kubernetes" or needs cloud-portable/multi-cloud container orchestration — otherwise ECS is simpler for AWS-only workloads.
+- EKS clusters are single-region; multi-region requires deploying one independent EKS cluster per region, not a single cross-region cluster.
+- Three node options: Managed Node Groups (EKS-managed ASG of EC2), Self-Managed Nodes (you manage the ASG/AMI), or Fargate (no nodes to manage at all).
+- Persistent volumes for EKS pods (EBS, EFS, FSx for Lustre/ONTAP) require a CSI-compliant driver and a StorageClass manifest — EFS is the one that also works with Fargate-backed pods.
+
+## Real-world use case
+
+An enterprise already running Kubernetes workloads on-premises migrates them to Amazon EKS to keep the same Kubernetes manifests and tooling while gaining a managed control plane and integration with IAM and EBS/EFS storage.

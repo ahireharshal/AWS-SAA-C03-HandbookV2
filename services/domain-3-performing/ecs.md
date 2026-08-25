@@ -37,3 +37,20 @@
 |---|---|---|
 | Recommended LB for high throughput | Network Load Balancer | Also used with AWS PrivateLink |
 | Classic Load Balancer + Fargate | Not supported | CLB lacks advanced features and Fargate support |
+
+## Exam key points
+
+- ECS vs EKS vs Fargate: ECS is AWS's own proprietary orchestration API (simpler); EKS runs actual Kubernetes (choose it for portability or existing K8s skills); Fargate is a launch type usable under either ECS or EKS to remove EC2 instance management.
+- Two distinct IAM roles are a classic distractor pair: EC2 Instance Profile (EC2 launch type only, used by the ECS Agent) vs. ECS Task Role (per-task permissions defined in the task definition).
+- Fargate still requires building/maintaining a container image and task definition — for a single short-lived function, Lambda is lighter-weight.
+- Classic Load Balancer is not supported with Fargate at all; NLB is recommended for high-throughput/PrivateLink use cases, ALB for most typical HTTP workloads.
+- ECS tasks can mount EFS for shared, persistent, multi-AZ storage — S3 cannot be mounted as a filesystem for this purpose.
+
+## Real-world use case
+
+A company running a microservices REST API deploys it on ECS with the Fargate launch type behind an ALB, using Service Auto Scaling to adjust task count based on request count, without managing any EC2 instances.
+
+## Architecture Diagrams
+
+![S3 object upload triggers an EventBridge event, which runs a new ECS Fargate task (via an ECS task role) that saves its result to DynamoDB.](../../assets/domain-3-performing/ecs-tasks-invoked-by-eventbridge.png)
+*Source: course slide 429*

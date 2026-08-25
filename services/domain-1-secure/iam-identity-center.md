@@ -34,3 +34,15 @@
 |---|---|---|
 | Permission Sets | Collection of **1+ IAM policies** assigned to users/groups per account | |
 | Identity sources supported | Built-in store, **Active Directory**, OneLogin, Okta | |
+
+## Exam key points
+
+- IAM Identity Center is for your own workforce logging into multiple AWS accounts/SaaS apps via SSO; Cognito is for your app's external customers — this is the most exam-tested confusion pair for identity
+- Permission Sets (bundles of one or more IAM policies) are assigned per account/group, replacing the need to hand-create IAM users/roles in every member account
+- Requires AWS Organizations and lives in the management account, so it's inherently multi-account by design
+- Supports ABAC using user attributes (e.g., cost center, department) for fine-grained, scalable access without one permission set per attribute value
+- Not a directory service itself — it connects to a directory (built-in, AWS Managed Microsoft AD, or on-prem AD via connector/trust) rather than managing users/computers/group policy
+
+## Real-world use case
+
+A company with 15 AWS accounts under one Organization rolls out IAM Identity Center connected to their on-prem Active Directory, so every employee logs in once with their existing corporate credentials and sees only the AWS accounts and permission sets their team has been assigned, instead of juggling separate IAM users per account.

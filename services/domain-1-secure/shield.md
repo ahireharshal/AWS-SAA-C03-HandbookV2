@@ -36,3 +36,14 @@
 | Shield Advanced cost | **$3,000/month** | per organization |
 | Layers protected (Standard) | **Layer 3/4** | |
 | Layers protected (Advanced, w/ WAF) | **Layer 3/4/7** | |
+
+## Exam key points
+
+- Shield Standard is free and automatically active for every AWS account — no setup needed, and it already covers common L3/L4 attacks like SYN/UDP floods
+- Shield is about volumetric/protocol-level DDoS (L3/L4); it is not the answer for HTTP-layer exploits like SQL injection/XSS — that's WAF, which Shield Advanced deploys automatically during an L7 attack
+- Only Shield Advanced ($3,000/month per org) gets you 24/7 DDoS Response Team (DRT) access and cost protection against usage-fee spikes caused by an attack
+- Shield alone doesn't give centralized, cross-account management — pair it with Firewall Manager for that
+
+## Real-world use case
+
+An online gaming company relies on Shield Standard for baseline protection at no cost, but after a competitor suffers a costly volumetric DDoS attack, it upgrades to Shield Advanced on its Global Accelerator and ELB resources to get automatic Layer 7 mitigation, 24/7 access to AWS's DDoS Response Team, and protection against the inflated bandwidth charges an attack would otherwise cause.

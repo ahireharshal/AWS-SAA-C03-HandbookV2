@@ -36,3 +36,14 @@
 | Unhealthy endpoint failover time | **< 1 minute** | Health-check driven |
 | External IPs to whitelist | **2** | Simplifies firewall rules |
 | Supported targets | Elastic IP, EC2 instances, ALB, NLB (public or private) | |
+
+## Exam key points
+
+- Global Accelerator proxies packets at the transport layer (TCP/UDP) and never caches content — if the question mentions caching images/video/API responses, the answer is CloudFront, not this.
+- Both services use the AWS edge network and integrate with Shield, but CloudFront optimizes HTTP(S) delivery while Global Accelerator optimizes any TCP/UDP traffic, including non-HTTP protocols (gaming UDP, IoT MQTT, VoIP).
+- The 2 static Anycast IPs never change, which is why it's the answer whenever a scenario needs a fixed IP for firewall whitelisting or DNS-cache-proof failover.
+- Traffic enters the AWS backbone at the nearest edge location immediately, rather than at the origin region, cutting the public-internet hop count versus a plain ALB/NLB endpoint.
+
+## Real-world use case
+
+A multiplayer mobile game needs consistent low-latency UDP connections for players worldwide and cannot tolerate the multi-minute DNS propagation delay of a regional failover; Global Accelerator gives it 2 fixed Anycast IPs baked into the client and reroutes to a healthy region in under a minute if one region's game servers go down.

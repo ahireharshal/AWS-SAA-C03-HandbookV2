@@ -47,3 +47,21 @@
 | Global Database replication lag | **< 1 second** | Typical cross-region replication |
 | Global Database failover RTO | **< 1 minute** | Promoting a secondary region |
 | Automated backup retention | **1–35 days** | Cannot be disabled (unlike RDS) |
+
+## Exam key points
+
+- Aurora Replicas are ASYNC like RDS Read Replicas, but they also serve as automatic failover targets (promoted in seconds via the Reader Endpoint) — plain RDS Read Replicas do NOT do this; only RDS Multi-AZ standby is an automatic DR failover target.
+- Aurora has one shared cluster storage volume (auto-expanding, 6 copies/3 AZs) — there's no separate "Multi-AZ standby" concept like RDS; HA is built into the storage layer itself.
+- If a question mentions "5x MySQL / 3x Postgres performance," "sub-30-second failover," or "storage scales to 256 TB automatically," the answer is Aurora, not RDS.
+- Aurora Global Database (RTO < 1 min, replication lag < 1 sec) is the purpose-built cross-region DR answer over plain Aurora cross-region read replicas.
+- Aurora only supports MySQL- and PostgreSQL-compatible engines — Oracle/SQL Server/MariaDB/DB2 always point to RDS instead.
+- No SSH/OS access on Aurora, ever (RDS Custom is the only RDS-family option with SSH, and only for Oracle/SQL Server).
+
+## Real-world use case
+
+A high-traffic e-commerce site outgrows its RDS MySQL database during flash sales and migrates to Aurora MySQL to get 5x throughput on the same instance class, sub-30-second automatic failover, and up to 15 low-latency read replicas to absorb read-heavy product-catalog traffic — all on a storage volume that grows automatically as the catalog and order history expand.
+
+## Architecture Diagrams
+
+![Aurora's shared storage volume: 6 copies of data across 3 AZs, self-healing peer-to-peer replication, one writer plus up to 15 read replicas.](../../assets/domain-2-resilient/aurora-ha-read-scaling.png)
+*Source: course slide 171*

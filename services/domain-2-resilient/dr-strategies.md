@@ -81,3 +81,35 @@
 | RTO/RPO ordering (fastest to slowest) | Multi-Site Active/Active < Warm Standby < Pilot Light < Backup & Restore | Faster RTO = higher cost |
 | DRS failover time | **Minutes** | From staging to production target instances |
 | DRS replication lag | **Seconds** | Continuous block-level replication |
+
+## Exam key points
+
+- Memorize the cost/RTO ordering: Backup & Restore (cheapest, slowest) < Pilot Light < Warm Standby < Multi-Site Active/Active (most expensive, fastest) — most scenario questions are just "match the RTO/cost requirement to the strategy."
+- Pilot Light keeps only the critical core (typically the database) running/replicating live; compute still has to be launched and scaled on failover, so it is NOT near-zero RTO — that's the #1 distractor trap.
+- Warm Standby runs the FULL stack at reduced/minimum scale continuously, then scales up on failover — distinguishes it from Pilot Light (partial stack) and Multi-Site (already at full scale).
+- AWS Elastic Disaster Recovery (DRS, formerly CloudEndure) is the answer for "continuously replicate physical/virtual/on-prem/other-cloud servers into AWS" with minutes-level failover — it's block-level replication into a low-cost staging area, not a snapshot-based strategy.
+- RPO = how much data you can afford to lose (measured backward in time from the disaster); RTO = how long you can afford to be down (measured forward from the disaster) — a classic exam mix-up.
+
+## Real-world use case
+
+A mid-size retailer runs its e-commerce platform in one AWS region and wants disaster recovery without paying to run a full duplicate stack 24/7. It adopts a Warm Standby strategy: a scaled-down version of the full application (web, app, and a replicating database) runs continuously in a second region, and on failover Auto Scaling and Route 53 DNS failover scale it up to production capacity within minutes.
+
+## Architecture Diagrams
+
+![Backup & Restore (highest RTO, lowest cost): scheduled snapshots/Snowball to S3/Glacier, restored to EC2/RDS only after a disaster.](../../assets/domain-2-resilient/dr-backup-and-restore.png)
+*Source: course slide 779*
+
+![Pilot Light: a minimal core (e.g. a running but undersized RDS instance) stays live in the DR region; compute is launched from AMIs on failover.](../../assets/domain-2-resilient/dr-pilot-light.png)
+*Source: course slide 780*
+
+![Warm Standby: a full but minimally-sized stack runs continuously in the DR region and scales to production load on failover.](../../assets/domain-2-resilient/dr-warm-standby.png)
+*Source: course slide 781*
+
+![Multi-Site/Hot Site: full production scale running active-active in both the primary and DR regions (lowest RTO, highest cost).](../../assets/domain-2-resilient/dr-multi-site-hot-site.png)
+*Source: course slide 782*
+
+![All-AWS Multi-Region: active-active pattern using Aurora Global Database replication with Route 53 for regional failover.](../../assets/domain-2-resilient/dr-all-aws-multi-region.png)
+*Source: course slide 783*
+
+![AWS Elastic Disaster Recovery (DRS): continuous block-level replication from on-prem/other-cloud servers into a low-cost staging area, launching full target instances on failover.](../../assets/domain-2-resilient/dr-elastic-disaster-recovery.png)
+*Source: course slide 785*

@@ -33,3 +33,16 @@
 |---|---|---|
 | Max files per task (on-prem ↔ AWS) | **50 million** *(web)* | Per DataSync task |
 | Concurrent tasks per agent | **1** task at a time per agent *(web)* | Deploy multiple agents to parallelize |
+
+## Exam key points
+
+- Needs an on-prem agent for on-prem/other-cloud → AWS transfers; AWS-to-AWS transfers (S3 ↔ EFS ↔ FSx) need no agent
+- One DataSync agent/task can drive up to ~10 Gbps and supports a configurable bandwidth throttle
+- Preserves file permissions/metadata (NFS POSIX, SMB ACLs) during transfer — not just a raw byte copy
+- Key competitor distinction: DataSync = scheduled bulk file/object sync (agent-based); Transfer Family = protocol-facing SFTP/FTPS/FTP endpoint for external clients; Storage Gateway = ongoing hybrid access appliance, not a sync job
+- Can target any S3 storage class, including Glacier directly, plus EFS and all FSx variants
+- Not for offline/no-network transfer (that's Snow Family) and not database-aware (that's DMS)
+
+## Real-world use case
+
+A media company needs to migrate 200 TB of video assets from an on-premises NAS to S3 Glacier for archival, then keep syncing new footage nightly. It deploys a DataSync agent on-prem, schedules a nightly sync task straight into S3 with Glacier as the target class, and preserves all file metadata without writing any custom transfer scripts.

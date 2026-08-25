@@ -38,3 +38,21 @@
 | Trail scope | **All Regions (default) or single Region** | |
 | Management events default logging | **On** | |
 | Data events default logging | **Off** | high volume, opt-in |
+
+## Exam key points
+
+- CloudTrail answers "who did it" (API call history); AWS Config answers "what changed on this resource over time" — don't swap them on the exam
+- Management events are logged by default and free (one copy); Data Events (S3 object-level, Lambda invocations) are off by default due to volume/cost and must be explicitly enabled
+- Console/CLI event history natively retains only 90 days — anything longer requires shipping the trail to S3 and querying with Athena
+- CloudTrail Insights detects unusual API call volume/patterns automatically, separate from ordinary event logging
+- An organization trail centralizes logging for every member account into one S3 bucket in the management (or designated) account
+- It is a global service for the IAM/STS-style global events, but trails can be scoped to all regions (default) or a single region
+
+## Real-world use case
+
+After a production DynamoDB table is unexpectedly deleted, an engineer searches CloudTrail and finds the exact `DeleteTable` API call, the IAM role that made it, and the source IP — turning what would be a mystery outage into a five-minute root-cause investigation.
+
+## Architecture Diagrams
+
+![CloudTrail capturing SDK/CLI/Console API calls for auditing, feeding CloudWatch Logs and an S3 bucket.](../../assets/domain-1-secure/cloudtrail-logging-diagram.png)
+*Source: course slide 606*

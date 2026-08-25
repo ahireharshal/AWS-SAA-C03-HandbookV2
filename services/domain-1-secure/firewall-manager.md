@@ -33,3 +33,14 @@
 |---|---|---|
 | Policy scope | **Region level** | applied across accounts in an Organization |
 | Managed rule types | WAF, Shield Advanced, Security Groups, Network Firewall, Route 53 Resolver DNS Firewall | |
+
+## Exam key points
+
+- Firewall Manager doesn't do detection or filtering itself — it's a pure orchestration/deployment layer that pushes WAF, Shield Advanced, Security Group, Network Firewall, and DNS Firewall policies out across an Organization
+- Requires AWS Organizations to be in use; policies are defined once and auto-applied to new accounts/resources as they appear, which is the key "compliance at scale" selling point
+- If a question only involves a single account, Firewall Manager adds overhead for no benefit — go directly to WAF/Shield/Security Groups
+- Policies are created at the region level, not globally
+
+## Real-world use case
+
+A large enterprise with 200 AWS accounts under one Organization uses Firewall Manager to guarantee that every new ALB created anywhere in the org automatically gets the same baseline WAF rule group and Shield Advanced protection, without any account team needing to remember to configure it manually.

@@ -51,3 +51,15 @@
 |---|---|---|
 | Check categories | **6** | Cost Optimization, Performance, Security, Fault Tolerance, Service Limits, Operational Excellence |
 | Support plan for full checks | **Business or Enterprise** | Basic/Developer gets a limited subset |
+
+## Exam key points
+
+- Six check categories: Cost Optimization, Performance, Security, Fault Tolerance, Service Limits, Operational Excellence — memorize the count, not just the names
+- Basic/Developer support still gets a handful of core checks for free (e.g., S3 bucket permissions, security groups, IAM use, MFA on root, service limits) — it is not zero checks, just not the full set *(gk)*
+- Business or Enterprise support is required for the complete check set across all 6 categories, plus programmatic access via the AWS Support API
+- Point-in-time dashboard, not continuous — for ongoing compliance rule evaluation, that's AWS Config, not Trusted Advisor
+- Gives high-level flags (e.g., idle resource) rather than deep ML-based sizing history — that deeper analysis is Compute Optimizer's job
+
+## Real-world use case
+
+A startup on the Basic support plan still gets free checks flagging an S3 bucket with public read access and a security group with unrestricted SSH — catching two real security risks with zero setup. When the company upgrades to Business support ahead of a compliance audit, it unlocks the full 6-category check set plus API access to pull recommendations into its own dashboards.

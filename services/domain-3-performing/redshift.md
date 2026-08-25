@@ -43,3 +43,20 @@
 | Automated snapshot frequency | Every **8 hours**, every **5 GB**, or on schedule | Incremental snapshots |
 | Snapshot retention (configurable) | **1**–**35 days** | Automated snapshots |
 | Manual snapshot retention | Until deleted | No auto-expiry |
+
+## Exam key points
+
+- Redshift vs Athena: Redshift needs a provisioned (or serverless) cluster and is faster for repeated joins/aggregations thanks to indexing; Athena is pure pay-per-query serverless with no cluster to manage — pick Athena for ad-hoc, infrequent S3 queries and Redshift for a persistent warehouse with heavy BI traffic.
+- Redshift vs EMR: Redshift is a SQL-only OLAP warehouse; EMR is a general-purpose Hadoop/Spark framework for custom big-data processing code — don't reach for Redshift when the question wants arbitrary Spark/MapReduce jobs.
+- Redshift is OLAP (analytics/reporting), never the answer for OLTP transactional workloads — that's RDS/Aurora.
+- Redshift Spectrum queries data directly in S3 without loading it, using the existing cluster plus a separate fleet of Spectrum nodes — the answer whenever a question wants to join warehouse tables with raw S3 data without an ETL load step first.
+- Bulk-load best practice is the S3 COPY command (parallel, batched) rather than row-by-row JDBC inserts — a common "why is my Redshift load slow" scenario.
+
+## Real-world use case
+
+A media company loads clickstream and ad-impression data nightly from S3 into Redshift via the COPY command, then runs complex multi-table BI queries and joins in QuickSight for advertiser reporting dashboards — a workload that benefits from Redshift's columnar storage and indexing versus Athena's per-query S3 scan model.
+
+## Architecture Diagrams
+
+![Redshift Spectrum: the leader node submits a query that Spectrum nodes execute directly against data sitting in S3, without loading it into the cluster.](../../assets/domain-3-performing/redshift-spectrum-query-flow.png)
+*Source: course slide 535*

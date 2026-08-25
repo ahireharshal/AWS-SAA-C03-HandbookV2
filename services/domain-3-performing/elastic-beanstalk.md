@@ -33,3 +33,14 @@
 |---|---|---|
 | Beanstalk service cost | **$0** | You pay only for underlying resources (EC2, ELB, RDS, etc.) |
 | Environment tiers | **2**: Web Server, Worker | Worker tier is backed by SQS |
+
+## Exam key points
+
+- Beanstalk itself is free — you only pay for the EC2/ELB/ASG/RDS resources it provisions, and it still runs on EC2 under the hood (not serverless).
+- Single Instance mode (dev, one EC2 + Elastic IP, no ELB) vs. High Availability with Load Balancer mode (prod, ALB + ASG across AZs) — a classic "which environment for which stage" question.
+- Worker Environment Tier auto-provisions an SQS queue plus a worker ASG that scales on queue depth — pick this when a scenario needs background job processing behind a web tier.
+- Beanstalk trades fine-grained infrastructure control for deployment speed — if the scenario wants full custom orchestration control, the answer is direct EC2/ASG/ELB/CloudFormation, not Beanstalk.
+
+## Real-world use case
+
+A small startup wants to deploy a Python web app quickly without hand-configuring EC2, load balancers, and Auto Scaling, so it uses Elastic Beanstalk in High Availability mode for production and Single Instance mode for its dev environment to save cost.

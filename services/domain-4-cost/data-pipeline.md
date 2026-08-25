@@ -29,3 +29,14 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Not covered in source slide deck (services outside the extracted range); general knowledge only |
+
+## Exam key points
+
+- Data Pipeline is largely legacy — AWS steers new ETL/orchestration builds toward AWS Glue or Step Functions *(gk)*
+- Data Pipeline orchestrates scheduled movement/transformation between AWS storage/compute (S3, RDS, DynamoDB, EMR) and on-premises sources; it is not itself a transformation engine
+- Data Exchange is for consuming third-party datasets via AWS Marketplace, delivered straight into your S3 bucket — not for publishing your own internal ETL output
+- Don't confuse Data Pipeline (internal orchestration) with Data Exchange (external data subscription) — the names look similar but they solve unrelated problems
+
+## Real-world use case
+
+A retailer still runs a legacy nightly Data Pipeline job that copies DynamoDB order data into S3 for archival, built years before Glue existed. For a new project, its analytics team instead subscribes to a third-party market-pricing dataset via AWS Data Exchange, which lands directly in their S3 data lake alongside the archived orders.

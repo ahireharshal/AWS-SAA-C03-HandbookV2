@@ -42,3 +42,14 @@
 | FSx for Windows backup | daily to S3 | Automated |
 | FSx for Windows storage options | SSD (latency-sensitive) / HDD (broad workloads) | |
 | FSx for Lustre storage options | SSD (low-latency, small/random I/O) / HDD (throughput, large/sequential I/O) | |
+
+## Exam key points
+
+- FSx is for 3rd-party *file* system compatibility (Windows/Lustre/NetApp/OpenZFS) — pick it only when the question names a specific non-Linux-native protocol or vendor (SMB, Lustre, ONTAP, ZFS); otherwise the generic Linux NFS answer is EFS, not FSx.
+- Lustre Scratch = cheaper/faster but zero replication (data lost if a file server fails); Lustre Persistent = replicated within the AZ and self-heals — pick based on whether the scenario says data loss is acceptable.
+- FSx for Lustre can mount S3 directly as a file system and write compute results back to S3 — a key HPC/ML pattern.
+- FSx for Windows needs Active Directory integration for SMB/NTFS permissions; that's the tell vs. EFS (POSIX/Linux) in a mixed-OS question.
+
+## Real-world use case
+
+A visual-effects studio runs a render farm on EC2 that needs a shared, high-throughput file system for temporary frame-rendering jobs — FSx for Lustre Scratch gives sub-millisecond, massively parallel access without paying for replication on data that's discarded once the render is done.

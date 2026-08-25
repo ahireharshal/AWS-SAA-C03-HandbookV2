@@ -57,3 +57,26 @@
 | Scale | **Thousands** of VPC/VPN attachments | Star/hub-and-spoke topology |
 | VPN to Virtual Private Gateway throughput | **1.25 Gbps** per tunnel (no ECMP) | Single VPN tunnel to a VGW is capped |
 | VPN to Transit Gateway throughput (ECMP) | **2.5 Gbps** (1x, 2 tunnels) → **5.0 Gbps** (2x) → **7.5 Gbps** (3x) | Scales per additional GB of TGW-processed data via ECMP |
+
+## Exam key points
+
+- Transit Gateway vs VPC Peering: Peering is non-transitive (needs a direct connection per VPC pair, becomes an unmanageable mesh at scale) while TGW is transitive hub-and-spoke, built for thousands of VPCs with one attachment each — a question about connecting "hundreds/thousands" of VPCs or wanting non-direct-pair connectivity always points to TGW.
+- TGW is the only AWS networking service in this set supporting IP Multicast — a distinguishing feature VPC Peering and plain VPN cannot provide.
+- TGW natively integrates with Direct Connect Gateway and Site-to-Site VPN (share one DX connection across many accounts/VPCs via TGW + RAM); VPC Peering has no such native DX/VPN integration.
+- ECMP through a Transit Gateway lets multiple VPN tunnels combine bandwidth beyond the 1.25 Gbps single-tunnel-to-VGW cap — the standard "increase VPN throughput" answer.
+- TGW has an hourly per-attachment charge plus per-GB data processed, unlike VPC Peering's data-transfer-only cost — for just 2 VPCs, Peering is usually cheaper and sufficient; TGW is overkill unless transitivity/scale is needed.
+
+## Real-world use case
+
+A large enterprise with 200 VPCs across many business units and a single on-premises data center wants every VPC to reach the data center and, in some cases, each other, without building a 200-way VPC Peering mesh; Transit Gateway lets each VPC attach once to a central hub, with per-attachment route tables controlling which VPCs can talk to which.
+
+## Architecture Diagrams
+
+![Transit Gateway as a regional hub-and-spoke connecting multiple VPCs, a Site-to-Site VPN, and a Direct Connect Gateway.](../../assets/domain-3-performing/transit-gateway-hub-and-spoke.png)
+*Source: course slide 755*
+
+![ECMP (equal-cost multi-path) across multiple Site-to-Site VPN connections through one Transit Gateway, to increase aggregate bandwidth.](../../assets/domain-3-performing/transit-gateway-ecmp-vpn.png)
+*Source: course slide 756*
+
+![Sharing one Direct Connect Gateway across multiple accounts' VPCs, via a Transit Gateway shared using AWS RAM.](../../assets/domain-3-performing/transit-gateway-shared-direct-connect.png)
+*Source: course slide 758*

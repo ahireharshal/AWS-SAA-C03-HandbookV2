@@ -47,3 +47,16 @@
 | EC2 Hibernate — max hibernation duration | **60 days** | Cannot hibernate an instance longer than this |
 | On-Demand billing granularity | per second (Linux/Windows) after first minute; per hour for other OS | — |
 | Vertical scaling range example | t2.nano (**0.5 GB** RAM, **1** vCPU) to u-12tb1.metal (**12.3 TB** RAM, **448** vCPUs) | Illustrates upper bound of vertical scaling |
+
+## Exam key points
+
+- EC2 requires you to patch/manage the OS yourself — if a scenario wants zero server management, the answer is Lambda/Fargate, not EC2.
+- Elastic IPs are capped at 5 per account and are generally a design smell on the exam — prefer a Route 53 DNS name or a Load Balancer instead.
+- Cluster Placement Group = same AZ, up to 10 Gbps, low latency, but no protection from AZ failure; Spread (max 7/AZ) and Partition (up to 7 partitions/AZ, spans AZs) placement groups exist for HA instead of raw throughput.
+- Instance family letters are a fast decode for scenario questions: C = compute-optimized, R/X = memory-optimized, I/D = storage-optimized, M/T = general purpose *(gk)*.
+- EC2 Hibernate persists RAM to the encrypted root EBS volume, but only works under 150 GB of RAM and is capped at 60 days.
+- User Data runs once, at first boot, as root — it is not a recurring configuration-management mechanism.
+
+## Real-world use case
+
+An e-commerce company runs its checkout service on EC2 instances in a Cluster Placement Group for low-latency inter-service calls during flash sales, backed by an Auto Scaling Group spanning multiple AZs behind an ALB for resilience.

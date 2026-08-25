@@ -40,3 +40,19 @@
 |---|---|---|
 | Pricing | **$5.00 per TB** scanned | Reduce with columnar format + partitioning + compression |
 | Recommended file size | **> 128 MB** | Minimize overhead |
+
+## Exam key points
+
+- Pay-per-TB-scanned, no cluster, no indexes — cost and speed both improve the same way: columnar format (Parquet/ORC), compression, and partitioning.
+- Athena vs Redshift: Athena is ad-hoc/infrequent SQL directly on S3; Redshift is for frequently-queried, indexed, low-latency BI workloads — don't pick Athena for a "consistently fast dashboard" scenario.
+- Athena vs EMR: Athena is SQL-only against S3 with zero infrastructure; EMR is a full Hadoop/Spark cluster needed when custom processing logic (not just SQL) is required.
+- Federated Query uses Lambda-based Data Source Connectors to reach RDS/DynamoDB/on-prem sources from Athena, and always writes results back to S3.
+
+## Real-world use case
+
+A security team that already ships VPC Flow Logs, ELB access logs, and CloudTrail logs to S3 uses Athena to run ad-hoc SQL investigations during an incident, paying only for the data scanned instead of standing up and maintaining a database.
+
+## Architecture Diagrams
+
+![Athena Federated Query using Lambda data source connectors to run one SQL query across S3, DynamoDB, RDS, Redshift, and on-prem sources.](../../assets/domain-3-performing/athena-federated-query.png)
+*Source: course slide 530*

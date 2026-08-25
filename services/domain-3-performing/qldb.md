@@ -36,3 +36,14 @@
 | Metric | Value | Notes |
 |---|---|---|
 | N/A | N/A | Slides don't cover QLDB numeric limits; not detailed in source deck |
+
+## Exam key points
+
+- QLDB is explicitly "not a blockchain" — it has one centrally trusted owner (you/AWS), unlike a decentralized blockchain network with multiple mutually-untrusting parties; that distinction is the classic exam distractor against Amazon Managed Blockchain.
+- The defining feature is the immutable, append-only journal — data is never deleted or updated in place, only appended, and every change is cryptographically verifiable.
+- QLDB is narrower than a general relational database — it's for audit-trail/history use cases, not general OLTP; a scenario wanting a full transactional relational schema still points to RDS/Aurora.
+- Designed for roughly 2-3x better throughput than typical ledger-style blockchain frameworks *(gk)*.
+
+## Real-world use case
+
+A bank needs a tamper-evident, fully auditable record of every change made to a customer's account balance history for regulatory compliance; QLDB's append-only cryptographically verifiable journal lets auditors prove no past transaction was altered, without the overhead of running a decentralized blockchain network.

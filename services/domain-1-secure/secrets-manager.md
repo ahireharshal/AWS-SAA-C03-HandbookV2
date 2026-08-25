@@ -45,3 +45,15 @@
 |---|---|---|
 | Supported RDS engines | **MySQL, PostgreSQL, Aurora** | |
 | Multi-region secrets | Primary + replica(s), promotable | |
+
+## Exam key points
+
+- The single biggest distinguisher vs Parameter Store: Secrets Manager has native, Lambda-based automatic rotation (with built-in RDS/Aurora integration); Parameter Store has none out of the box
+- If the question says "cheap," "hierarchical config," "non-secret value," or doesn't mention rotation, that's Parameter Store; if it says "rotate automatically" or "database credentials," that's Secrets Manager
+- Secrets are always encrypted with KMS, no opt-out — Parameter Store's SecureString encryption is optional
+- Multi-Region Secrets keep read replicas in sync with the primary and can be promoted to standalone secrets during a regional failover/DR event
+- Parameter Store values can reference a Secrets Manager secret directly (`/aws/reference/secretsmanager/...`), a handy hybrid pattern to know
+
+## Real-world use case
+
+An application team stores their Aurora PostgreSQL database credentials in Secrets Manager and configures automatic rotation every 30 days; a Lambda function Secrets Manager manages automatically generates a new password, updates it in Aurora, and updates the secret — with zero application downtime and no human ever seeing the plaintext password.
